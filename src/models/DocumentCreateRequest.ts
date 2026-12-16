@@ -75,19 +75,19 @@ import {
  */
 export interface DocumentCreateRequest {
     /**
-     * 
+     * Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title, numbering and lifecycle, not in the shape of the data.
      * @type {string}
      * @memberof DocumentCreateRequest
      */
     documentType?: DocumentCreateRequestDocumentTypeEnum;
     /**
-     * 
+     * The document number as printed, such as `INV-2026-001`. Unique within your account: a number another document already holds is refused with 409.
      * @type {string}
      * @memberof DocumentCreateRequest
      */
     number: string;
     /**
-     * 
+     * The date the document is issued, `YYYY-MM-DD`.
      * @type {Date}
      * @memberof DocumentCreateRequest
      */
@@ -99,7 +99,7 @@ export interface DocumentCreateRequest {
      */
     dueDate?: Date | null;
     /**
-     * 
+     * Three-letter ISO 4217 code, such as `USD` or `EUR`. Every amount on the document is in this currency.
      * @type {string}
      * @memberof DocumentCreateRequest
      */
@@ -111,13 +111,13 @@ export interface DocumentCreateRequest {
      */
     locale?: string | null;
     /**
-     * 
+     * The `id` of the business profile to issue as (starts `biz_`): the seller printed on the document. An id not on your account is refused with 404.
      * @type {string}
      * @memberof DocumentCreateRequest
      */
     businessProfileId: string;
     /**
-     * 
+     * The `id` of the stored customer to bill (starts `cus_`): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.
      * @type {string}
      * @memberof DocumentCreateRequest
      */
@@ -159,13 +159,13 @@ export interface DocumentCreateRequest {
      */
     deliveryDate?: Date | null;
     /**
-     * 
+     * What is being billed, one entry per line: `name`, `quantity` and `unit_price` as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these.
      * @type {Array<StandardLineItemInput>}
      * @memberof DocumentCreateRequest
      */
     lineItems: Array<StandardLineItemInput>;
     /**
-     * 
+     * Discounts on the whole document, each `percentage` or a `fixed` amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead.
      * @type {Array<LineItemDiscountInput>}
      * @memberof DocumentCreateRequest
      */
@@ -177,19 +177,19 @@ export interface DocumentCreateRequest {
      */
     shipping?: InvoiceShippingInput | null;
     /**
-     * 
+     * Free-text notes printed on the document, such as a thank-you.
      * @type {Array<InvoiceNoteInput>}
      * @memberof DocumentCreateRequest
      */
     notes?: Array<InvoiceNoteInput>;
     /**
-     * 
+     * Terms printed on the document, such as payment terms.
      * @type {Array<InvoiceTermInput>}
      * @memberof DocumentCreateRequest
      */
     terms?: Array<InvoiceTermInput>;
     /**
-     * 
+     * Extra labelled values printed on the document, such as a PO number.
      * @type {Array<InvoiceCustomFieldInput>}
      * @memberof DocumentCreateRequest
      */

@@ -401,7 +401,7 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * The built-in templates every account can render with.  Your own designs are listed separately by `list_custom_templates`.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
      * List Templates
      */
     async listTemplatesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TemplatesListResponse>> {
@@ -428,7 +428,7 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * The built-in templates every account can render with.  Your own designs are listed separately by `list_custom_templates`.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
      * List Templates
      */
     async listTemplates(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TemplatesListResponse> {

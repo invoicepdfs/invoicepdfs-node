@@ -67,7 +67,7 @@ export interface UpdateCustomerRequest {
 export class CustomersApi extends runtime.BaseAPI {
 
     /**
-     * Store a customer you can bill repeatedly.  `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+     * Store a new customer you can bill repeatedly, and return it with its `id`.  Use it before creating a stored document or a recurring schedule, which take a `customer_id`. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check `list_customers` first, and send an `Idempotency-Key` to make a retry safe. To change a customer use `update_customer`.  Only `name` is required. `tax_id` and `electronic_address` are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns `data`, the stored customer, whose `id` (starts `cus_`) is the `customer_id` to pass on.
      * Create Customer
      */
     async createCustomerRaw(requestParameters: CreateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CustomerResponse>> {
@@ -108,7 +108,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Store a customer you can bill repeatedly.  `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+     * Store a new customer you can bill repeatedly, and return it with its `id`.  Use it before creating a stored document or a recurring schedule, which take a `customer_id`. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check `list_customers` first, and send an `Idempotency-Key` to make a retry safe. To change a customer use `update_customer`.  Only `name` is required. `tax_id` and `electronic_address` are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns `data`, the stored customer, whose `id` (starts `cus_`) is the `customer_id` to pass on.
      * Create Customer
      */
     async createCustomer(requestParameters: CreateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CustomerResponse> {
@@ -160,7 +160,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * One stored customer.
+     * Fetch one stored customer by its id.  Use it to read a customer\'s current details — for example the email to send a document to. To find an id, use `list_customers`; to change a customer, use `update_customer`.  Returns `data`, the customer as stored: `name`, `contact_name`, `email`, `phone`, `tax_id`, `billing_address`, `shipping_address`, `electronic_address` and `metadata`, with its `id`, `created_at` and `updated_at`. An id that does not exist, or belongs to another account, is a 404 `not_found`.
      * Get Customer
      */
     async getCustomerRaw(requestParameters: GetCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CustomerResponse>> {
@@ -194,7 +194,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * One stored customer.
+     * Fetch one stored customer by its id.  Use it to read a customer\'s current details — for example the email to send a document to. To find an id, use `list_customers`; to change a customer, use `update_customer`.  Returns `data`, the customer as stored: `name`, `contact_name`, `email`, `phone`, `tax_id`, `billing_address`, `shipping_address`, `electronic_address` and `metadata`, with its `id`, `created_at` and `updated_at`. An id that does not exist, or belongs to another account, is a 404 `not_found`.
      * Get Customer
      */
     async getCustomer(requestParameters: GetCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CustomerResponse> {
@@ -203,7 +203,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+     * List the people and companies you bill, newest first.  Use it to find a customer\'s `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
      * List Customers
      */
     async listCustomersRaw(requestParameters: ListCustomersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CustomersListResponse>> {
@@ -238,7 +238,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+     * List the people and companies you bill, newest first.  Use it to find a customer\'s `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
      * List Customers
      */
     async listCustomers(requestParameters: ListCustomersRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CustomersListResponse> {
@@ -247,7 +247,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send `null` to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+     * Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send `null` to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns `data`, the customer as it now stands. An unknown id is a 404 `not_found`. Send an `Idempotency-Key` to make a retry safe.
      * Update Customer
      */
     async updateCustomerRaw(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CustomerResponse>> {
@@ -295,7 +295,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send `null` to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+     * Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send `null` to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns `data`, the customer as it now stands. An unknown id is a 404 `not_found`. Send an `Idempotency-Key` to make a retry safe.
      * Update Customer
      */
     async updateCustomer(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CustomerResponse> {

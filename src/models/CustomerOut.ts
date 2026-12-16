@@ -33,7 +33,7 @@ import {
  */
 export interface CustomerOut {
     /**
-     * 
+     * The customer's name as it prints on documents: a person or a company.
      * @type {string}
      * @memberof CustomerOut
      */

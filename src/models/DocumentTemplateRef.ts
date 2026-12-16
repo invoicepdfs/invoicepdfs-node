@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface DocumentTemplateRef {
     /**
-     * 
+     * Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
      * @type {string}
      * @memberof DocumentTemplateRef
      */

@@ -39,7 +39,7 @@ import {
  */
 export interface BusinessProfileCreate {
     /**
-     * 
+     * Your registered company name. Printed as the seller's legal name, and as the name too unless `display_name` is set.
      * @type {string}
      * @memberof BusinessProfileCreate
      */

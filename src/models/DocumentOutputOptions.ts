@@ -20,13 +20,13 @@ import { mapValues } from '../runtime';
  */
 export interface DocumentOutputOptions {
     /**
-     * 
+     * `pdf` for a plain PDF. `facturx_pdf` embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.
      * @type {string}
      * @memberof DocumentOutputOptions
      */
     format?: DocumentOutputOptionsFormatEnum;
     /**
-     * 
+     * `url` answers with JSON carrying a signed `download_url`. `binary` answers with the PDF bytes themselves; it cannot be combined with `async` mode.
      * @type {string}
      * @memberof DocumentOutputOptions
      */

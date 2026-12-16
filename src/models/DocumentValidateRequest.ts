@@ -27,7 +27,7 @@ import {
  */
 export interface DocumentValidateRequest {
     /**
-     * 
+     * Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.
      * @type {string}
      * @memberof DocumentValidateRequest
      */

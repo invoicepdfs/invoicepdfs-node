@@ -27,13 +27,13 @@ import {
  */
 export interface RecurringInvoiceCreateRequest {
     /**
-     * 
+     * The `id` of the business profile each invoice is issued as (starts `biz_`).
      * @type {string}
      * @memberof RecurringInvoiceCreateRequest
      */
     businessProfileId: string;
     /**
-     * 
+     * The `id` of the stored customer each invoice bills (starts `cus_`).
      * @type {string}
      * @memberof RecurringInvoiceCreateRequest
      */

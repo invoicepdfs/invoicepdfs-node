@@ -20,19 +20,19 @@ import { mapValues } from '../runtime';
  */
 export interface DeliverySendRequest {
     /**
-     * 
+     * Recipient email addresses. Not taken from the customer record, so pass the customer's email here.
      * @type {Array<string>}
      * @memberof DeliverySendRequest
      */
     to: Array<string>;
     /**
-     * 
+     * Addresses to copy.
      * @type {Array<string>}
      * @memberof DeliverySendRequest
      */
     cc?: Array<string>;
     /**
-     * 
+     * Addresses to copy unseen.
      * @type {Array<string>}
      * @memberof DeliverySendRequest
      */
@@ -50,7 +50,7 @@ export interface DeliverySendRequest {
      */
     message?: string | null;
     /**
-     * 
+     * Attach the document's most recent render as a PDF. True needs a render to exist already; false sends the email without one.
      * @type {boolean}
      * @memberof DeliverySendRequest
      */
