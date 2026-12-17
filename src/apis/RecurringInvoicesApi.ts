@@ -16,7 +16,7 @@
 import * as runtime from '../runtime';
 import type {
   ApiErrorResponse,
-  InvoicesListResponse,
+  DocumentsListResponse,
   RecurringInvoiceCreateRequest,
   RecurringInvoicePatchRequest,
   RecurringInvoiceResponse,
@@ -25,8 +25,8 @@ import type {
 import {
     ApiErrorResponseFromJSON,
     ApiErrorResponseToJSON,
-    InvoicesListResponseFromJSON,
-    InvoicesListResponseToJSON,
+    DocumentsListResponseFromJSON,
+    DocumentsListResponseToJSON,
     RecurringInvoiceCreateRequestFromJSON,
     RecurringInvoiceCreateRequestToJSON,
     RecurringInvoicePatchRequestFromJSON,
@@ -215,7 +215,7 @@ export class RecurringInvoicesApi extends runtime.BaseAPI {
      * List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
      * List Generated Invoices
      */
-    async listGeneratedInvoicesRaw(requestParameters: ListGeneratedInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvoicesListResponse>> {
+    async listGeneratedInvoicesRaw(requestParameters: ListGeneratedInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DocumentsListResponse>> {
         if (requestParameters['recurringId'] == null) {
             throw new runtime.RequiredError(
                 'recurringId',
@@ -250,14 +250,14 @@ export class RecurringInvoicesApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => InvoicesListResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => DocumentsListResponseFromJSON(jsonValue));
     }
 
     /**
      * List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
      * List Generated Invoices
      */
-    async listGeneratedInvoices(requestParameters: ListGeneratedInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvoicesListResponse> {
+    async listGeneratedInvoices(requestParameters: ListGeneratedInvoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DocumentsListResponse> {
         const response = await this.listGeneratedInvoicesRaw(requestParameters, initOverrides);
         return await response.value();
     }

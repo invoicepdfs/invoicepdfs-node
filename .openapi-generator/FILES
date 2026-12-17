@@ -166,12 +166,10 @@ src/models/InvoiceDraftRequest.ts
 src/models/InvoiceLineItemInput.ts
 src/models/InvoiceLineItemTaxInput.ts
 src/models/InvoiceNoteInput.ts
-src/models/InvoiceOut.ts
 src/models/InvoicePaymentInput.ts
 src/models/InvoiceShippingInput.ts
 src/models/InvoiceTermInput.ts
 src/models/InvoiceTotalsOut.ts
-src/models/InvoicesListResponse.ts
 src/models/JobOut.ts
 src/models/JobProgressOut.ts
 src/models/JobResponse.ts
