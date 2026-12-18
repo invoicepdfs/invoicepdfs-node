@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface WebhookEndpointCreateRequest {
     /**
-     * 
+     * A public https:// URL. Private and local addresses are refused.
      * @type {string}
      * @memberof WebhookEndpointCreateRequest
      */
