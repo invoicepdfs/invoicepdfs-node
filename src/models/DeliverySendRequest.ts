@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface DeliverySendRequest {
     /**
-     * Recipient email addresses. Not taken from the customer record, so pass the customer's email here.
+     * Recipient email addresses. Not taken from the customer record, so pass the customer's email here. `to`, `cc` and `bcc` together hold at most 10 addresses.
      * @type {Array<string>}
      * @memberof DeliverySendRequest
      */
