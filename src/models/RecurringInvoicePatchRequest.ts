@@ -27,13 +27,13 @@ import {
  */
 export interface RecurringInvoicePatchRequest {
     /**
-     * 
+     * How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. The occurrence already scheduled is not moved; the new rhythm counts from it.
      * @type {string}
      * @memberof RecurringInvoicePatchRequest
      */
     frequency?: string;
     /**
-     * 
+     * Issue every N periods of the frequency: 2 with `monthly` is every other month. Counts from the occurrence already scheduled, which is not moved.
      * @type {number}
      * @memberof RecurringInvoicePatchRequest
      */
@@ -57,7 +57,7 @@ export interface RecurringInvoicePatchRequest {
      */
     numberingSequenceId?: string | null;
     /**
-     * 
+     * true creates each generated invoice as `finalized` rather than `draft`. Nothing is emailed either way.
      * @type {boolean}
      * @memberof RecurringInvoicePatchRequest
      */

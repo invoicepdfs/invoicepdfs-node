@@ -20,37 +20,37 @@ import { mapValues } from '../runtime';
  */
 export interface NumberingSequencePatchRequest {
     /**
-     * 
+     * A label for the sequence, shown when sequences are listed; it is not part of the numbers.
      * @type {string}
      * @memberof NumberingSequencePatchRequest
      */
     name?: string;
     /**
-     * 
+     * Text at the start of every number, before the date part and counter, such as `INV-`.
      * @type {string}
      * @memberof NumberingSequencePatchRequest
      */
     prefix?: string;
     /**
-     * 
+     * Text between the prefix and the counter, in which `{YYYY}`, `{YY}` and `{MM}` (braces optional) become the UTC year or month the number is issued in; empty for no date part.
      * @type {string}
      * @memberof NumberingSequencePatchRequest
      */
     datePattern?: string;
     /**
-     * 
+     * The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.
      * @type {number}
      * @memberof NumberingSequencePatchRequest
      */
     padding?: number;
     /**
-     * 
+     * The counter the next number uses; moving it backwards can reissue a number already used. A `yearly` or `monthly` sequence that has not yet issued a number in the current period still restarts at 1 when it does.
      * @type {number}
      * @memberof NumberingSequencePatchRequest
      */
     nextNumber?: number;
     /**
-     * 
+     * When the counter restarts at 1: `never`, `yearly` at the first number of each UTC calendar year, or `monthly` at the first number of each UTC month.
      * @type {string}
      * @memberof NumberingSequencePatchRequest
      */

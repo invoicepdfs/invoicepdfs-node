@@ -33,19 +33,19 @@ import {
  */
 export interface BatchCreateRequest {
     /**
-     * 
+     * What to do with each item: `render`, the only value, makes one PDF per item.
      * @type {string}
      * @memberof BatchCreateRequest
      */
     operation?: BatchCreateRequestOperationEnum;
     /**
-     * 
+     * The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch's ZIP, named after its `external_id`, or its item id when it has none.
      * @type {Array<BatchItemInput>}
      * @memberof BatchCreateRequest
      */
     items: Array<BatchItemInput>;
     /**
-     * 
+     * The template every item renders with: a built-in id such as `tpl_modern` (the default) or one of your `ctpl_` templates. An unknown id refuses the whole batch.
      * @type {string}
      * @memberof BatchCreateRequest
      */

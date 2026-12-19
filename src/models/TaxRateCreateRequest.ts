@@ -27,19 +27,19 @@ import {
  */
 export interface TaxRateCreateRequest {
     /**
-     * 
+     * The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.
      * @type {string}
      * @memberof TaxRateCreateRequest
      */
     name: string;
     /**
-     * 
+     * The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.
      * @type {string}
      * @memberof TaxRateCreateRequest
      */
     rate: string;
     /**
-     * 
+     * Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
      * @type {boolean}
      * @memberof TaxRateCreateRequest
      */

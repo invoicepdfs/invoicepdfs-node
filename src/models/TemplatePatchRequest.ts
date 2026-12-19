@@ -27,7 +27,7 @@ import {
  */
 export interface TemplatePatchRequest {
     /**
-     * 
+     * A name for the template, shown when templates are listed; it is not printed on documents.
      * @type {string}
      * @memberof TemplatePatchRequest
      */

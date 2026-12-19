@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface InvoiceAttachmentCreateRequest {
     /**
-     * 
+     * The `id` of a file already uploaded to this account (starts `fil_`). The attachment is a record kept with the document; the file is not added to its PDF or to emails.
      * @type {string}
      * @memberof InvoiceAttachmentCreateRequest
      */

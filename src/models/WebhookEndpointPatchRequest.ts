@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface WebhookEndpointPatchRequest {
     /**
-     * 
+     * A public https:// URL to deliver to. Private and local addresses are refused.
      * @type {string}
      * @memberof WebhookEndpointPatchRequest
      */
@@ -32,13 +32,13 @@ export interface WebhookEndpointPatchRequest {
      */
     description?: string | null;
     /**
-     * 
+     * Event types to deliver here, each matched exactly against an event's `type`, or `*` for every event. Names are not checked; the types sent are `document.created`, `document.finalize`, `document.sent`, `document.paid`, `document.unpaid`, `document.void`, `document.archive`, `document.restore`, `render.queued`, `render.completed`, `render.failed`, `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed` and `recurring_invoice.invoice_generated`. Replaces the stored list whole.
      * @type {Array<string>}
      * @memberof WebhookEndpointPatchRequest
      */
     events?: Array<string>;
     /**
-     * 
+     * false stops new events being delivered here while keeping the endpoint and its history; true resumes.
      * @type {boolean}
      * @memberof WebhookEndpointPatchRequest
      */

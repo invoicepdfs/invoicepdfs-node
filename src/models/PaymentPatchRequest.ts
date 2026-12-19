@@ -20,13 +20,13 @@ import { mapValues } from '../runtime';
  */
 export interface PaymentPatchRequest {
     /**
-     * 
+     * The amount received, as a decimal string in major units such as `53.10`. Its currency is always the invoice's, so none is sent.
      * @type {string}
      * @memberof PaymentPatchRequest
      */
     amount?: string;
     /**
-     * 
+     * When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.
      * @type {Date}
      * @memberof PaymentPatchRequest
      */

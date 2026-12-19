@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ApiKeyCreateRequest {
     /**
-     * 
+     * A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to `default`.
      * @type {string}
      * @memberof ApiKeyCreateRequest
      */

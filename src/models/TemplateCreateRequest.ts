@@ -27,7 +27,7 @@ import {
  */
 export interface TemplateCreateRequest {
     /**
-     * 
+     * A name for the template, shown when templates are listed; it is not printed on documents.
      * @type {string}
      * @memberof TemplateCreateRequest
      */
@@ -39,7 +39,7 @@ export interface TemplateCreateRequest {
      */
     description?: string | null;
     /**
-     * 
+     * The built-in design this template adjusts: `tpl_modern` (the default), `tpl_classic`, `tpl_minimal`, `tpl_bold`, `tpl_compact` or `tpl_refined`. Any other id is refused, and it cannot be changed later.
      * @type {string}
      * @memberof TemplateCreateRequest
      */

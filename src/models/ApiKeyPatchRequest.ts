@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ApiKeyPatchRequest {
     /**
-     * 
+     * The key's new label, up to 128 characters. The key itself is unchanged and keeps working.
      * @type {string}
      * @memberof ApiKeyPatchRequest
      */

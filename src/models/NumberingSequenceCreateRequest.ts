@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface NumberingSequenceCreateRequest {
     /**
-     * 
+     * A label for the sequence, shown when sequences are listed; it is not part of the numbers.
      * @type {string}
      * @memberof NumberingSequenceCreateRequest
      */
@@ -32,31 +32,31 @@ export interface NumberingSequenceCreateRequest {
      */
     documentType?: NumberingSequenceCreateRequestDocumentTypeEnum;
     /**
-     * 
+     * Text at the start of every number, before the date part and counter, such as `INV-`.
      * @type {string}
      * @memberof NumberingSequenceCreateRequest
      */
     prefix?: string;
     /**
-     * 
+     * Text between the prefix and the counter, in which `{YYYY}`, `{YY}` and `{MM}` (braces optional) become the UTC year or month the number is issued in; empty for no date part.
      * @type {string}
      * @memberof NumberingSequenceCreateRequest
      */
     datePattern?: string;
     /**
-     * 
+     * The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.
      * @type {number}
      * @memberof NumberingSequenceCreateRequest
      */
     padding?: number;
     /**
-     * 
+     * The counter the next number uses. A `yearly` or `monthly` sequence restarts at 1 at its first number in each new period, and that includes its very first number, so a start other than 1 holds only with `reset` set to `never`.
      * @type {number}
      * @memberof NumberingSequenceCreateRequest
      */
     nextNumber?: number;
     /**
-     * 
+     * When the counter restarts at 1: `never`, `yearly` at the first number of each UTC calendar year, or `monthly` at the first number of each UTC month.
      * @type {string}
      * @memberof NumberingSequenceCreateRequest
      */
