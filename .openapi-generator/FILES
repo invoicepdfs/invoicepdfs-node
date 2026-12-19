@@ -15,7 +15,6 @@ src/apis/DocumentAttachmentsApi.ts
 src/apis/DocumentsApi.ts
 src/apis/FilesApi.ts
 src/apis/HealthApi.ts
-src/apis/ImportsApi.ts
 src/apis/JobsApi.ts
 src/apis/LogsApi.ts
 src/apis/NumberingSequencesApi.ts
@@ -29,7 +28,6 @@ src/apis/TemplateVersionsApi.ts
 src/apis/TemplatesApi.ts
 src/apis/UsageApi.ts
 src/apis/WebhooksApi.ts
-src/apis/WorkspacesApi.ts
 src/apis/index.ts
 src/index.ts
 src/models/ApiErrorResponse.ts
@@ -156,10 +154,6 @@ src/models/ElectronicAddress.ts
 src/models/FileOut.ts
 src/models/FileResponse.ts
 src/models/HealthResponse.ts
-src/models/ImportCreateRequest.ts
-src/models/ImportOut.ts
-src/models/ImportResponse.ts
-src/models/ImportStatus.ts
 src/models/InvoiceAttachmentCreateRequest.ts
 src/models/InvoiceAttachmentOut.ts
 src/models/InvoiceAttachmentResponse.ts
@@ -265,15 +259,6 @@ src/models/WebhookEndpointResponse.ts
 src/models/WebhookEndpointsListResponse.ts
 src/models/WebhookSecretOut.ts
 src/models/WebhookSecretResponse.ts
-src/models/WorkspaceCreateRequest.ts
-src/models/WorkspaceMemberCreateRequest.ts
-src/models/WorkspaceMemberOut.ts
-src/models/WorkspaceMemberPatchRequest.ts
-src/models/WorkspaceMembersListResponse.ts
-src/models/WorkspaceOut.ts
-src/models/WorkspacePatchRequest.ts
-src/models/WorkspaceResponse.ts
-src/models/WorkspacesListResponse.ts
 src/models/index.ts
 src/runtime.ts
 tsconfig.esm.json
