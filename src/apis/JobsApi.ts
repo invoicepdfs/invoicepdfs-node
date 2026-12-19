@@ -51,7 +51,7 @@ export interface RetryJobRequest {
 export class JobsApi extends runtime.BaseAPI {
 
     /**
-     * Stop a job that has not finished.
+     * Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. `409` once the job has finished.
      * Cancel Job
      */
     async cancelJobRaw(requestParameters: CancelJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JobResponse>> {
@@ -85,7 +85,7 @@ export class JobsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Stop a job that has not finished.
+     * Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. `409` once the job has finished.
      * Cancel Job
      */
     async cancelJob(requestParameters: CancelJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobResponse> {
@@ -181,7 +181,7 @@ export class JobsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
+     * Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to `queued`. Works on a `failed`, `cancelled` or `completed` job with failed items, and is admitted against the monthly quota like a new batch of that size (`429` if it does not fit).  `409` while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
      * Retry Job
      */
     async retryJobRaw(requestParameters: RetryJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JobResponse>> {
@@ -215,7 +215,7 @@ export class JobsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
+     * Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to `queued`. Works on a `failed`, `cancelled` or `completed` job with failed items, and is admitted against the monthly quota like a new batch of that size (`429` if it does not fit).  `409` while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
      * Retry Job
      */
     async retryJob(requestParameters: RetryJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobResponse> {
