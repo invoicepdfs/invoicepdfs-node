@@ -50,7 +50,7 @@ export interface DeliverySendRequest {
      */
     message?: string | null;
     /**
-     * Attach the document's most recent render as a PDF. True needs a render to exist already; false sends the email without one.
+     * Attach the document's final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way.
      * @type {boolean}
      * @memberof DeliverySendRequest
      */

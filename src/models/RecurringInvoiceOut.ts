@@ -43,6 +43,12 @@ export interface RecurringInvoiceOut {
      * @type {string}
      * @memberof RecurringInvoiceOut
      */
+    statusReason?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof RecurringInvoiceOut
+     */
     businessProfileId: string;
     /**
      * 
@@ -145,6 +151,7 @@ export function RecurringInvoiceOutFromJSONTyped(json: any, ignoreDiscriminator:
         
         'id': json['id'],
         'status': RecurringInvoiceStatusFromJSON(json['status']),
+        'statusReason': json['status_reason'] == null ? undefined : json['status_reason'],
         'businessProfileId': json['business_profile_id'],
         'customerId': json['customer_id'],
         'frequency': json['frequency'],
@@ -168,6 +175,7 @@ export function RecurringInvoiceOutToJSON(value?: RecurringInvoiceOut | null): a
         
         'id': value['id'],
         'status': RecurringInvoiceStatusToJSON(value['status']),
+        'status_reason': value['statusReason'],
         'business_profile_id': value['businessProfileId'],
         'customer_id': value['customerId'],
         'frequency': value['frequency'],

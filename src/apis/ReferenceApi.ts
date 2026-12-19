@@ -74,7 +74,7 @@ export class ReferenceApi extends runtime.BaseAPI {
     }
 
     /**
-     * The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency\'s smallest unit, so that figure is what says where the decimal point goes.
+     * The currency codes a document may be issued in.  ISO 4217, with each code\'s minor-unit count. Amounts in this API are decimal strings in the major unit (`\"150.00\"`), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
      * List Currencies
      */
     async listCurrenciesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CurrenciesListResponse>> {
@@ -93,7 +93,7 @@ export class ReferenceApi extends runtime.BaseAPI {
     }
 
     /**
-     * The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency\'s smallest unit, so that figure is what says where the decimal point goes.
+     * The currency codes a document may be issued in.  ISO 4217, with each code\'s minor-unit count. Amounts in this API are decimal strings in the major unit (`\"150.00\"`), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
      * List Currencies
      */
     async listCurrencies(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CurrenciesListResponse> {

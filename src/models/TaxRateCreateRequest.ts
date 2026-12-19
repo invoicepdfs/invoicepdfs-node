@@ -33,7 +33,7 @@ export interface TaxRateCreateRequest {
      */
     name: string;
     /**
-     * The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.
+     * The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document's calculation applies. A line that states its own rate uses that instead.
      * @type {string}
      * @memberof TaxRateCreateRequest
      */

@@ -354,7 +354,7 @@ export class RecurringInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Start a paused schedule issuing again.  Only a `paused` schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+     * Start a paused schedule issuing again.  Only a `paused` schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears `status_reason`; if the schedule was paused because its invoice could not be made, fix that first (with `update_recurring_invoice`), or the next attempt pauses it again.
      * Resume Recurring Invoice
      */
     async resumeRecurringInvoiceRaw(requestParameters: ResumeRecurringInvoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RecurringInvoiceResponse>> {
@@ -388,7 +388,7 @@ export class RecurringInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Start a paused schedule issuing again.  Only a `paused` schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
+     * Start a paused schedule issuing again.  Only a `paused` schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one. Resuming clears `status_reason`; if the schedule was paused because its invoice could not be made, fix that first (with `update_recurring_invoice`), or the next attempt pauses it again.
      * Resume Recurring Invoice
      */
     async resumeRecurringInvoice(requestParameters: ResumeRecurringInvoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RecurringInvoiceResponse> {
@@ -397,7 +397,7 @@ export class RecurringInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+     * Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new `frequency` or `interval` moves `next_occurrence_date`: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An `end_date` before the scheduled occurrence, or a `max_occurrences` already reached, completes the schedule. A `numbering_sequence_id` must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
      * Update Recurring Invoice
      */
     async updateRecurringInvoiceRaw(requestParameters: UpdateRecurringInvoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RecurringInvoiceResponse>> {
@@ -441,7 +441,7 @@ export class RecurringInvoicesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
+     * Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.  A new `frequency` or `interval` moves `next_occurrence_date`: it is counted from the last invoice issued, on the new rhythm, and never falls before today. An `end_date` before the scheduled occurrence, or a `max_occurrences` already reached, completes the schedule. A `numbering_sequence_id` must name one of your invoice sequences, or it is a 404 (unknown) or 422 (another document type).
      * Update Recurring Invoice
      */
     async updateRecurringInvoice(requestParameters: UpdateRecurringInvoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RecurringInvoiceResponse> {
