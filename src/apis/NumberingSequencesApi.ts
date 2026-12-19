@@ -79,7 +79,7 @@ export interface UpdateSequenceRequest {
 export class NumberingSequencesApi extends runtime.BaseAPI {
 
     /**
-     * Consume and return the next number, incrementing the counter.
+     * Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
      * Consume Sequence Number
      */
     async consumeSequenceNumberRaw(requestParameters: ConsumeSequenceNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NumberingNextResponse>> {
@@ -113,7 +113,7 @@ export class NumberingSequencesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consume and return the next number, incrementing the counter.
+     * Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
      * Consume Sequence Number
      */
     async consumeSequenceNumber(requestParameters: ConsumeSequenceNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<NumberingNextResponse> {

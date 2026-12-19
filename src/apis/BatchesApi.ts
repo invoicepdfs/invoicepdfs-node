@@ -44,6 +44,7 @@ export interface CreateBatchRequest {
 
 export interface DownloadBatchRequest {
     batchId: string;
+    token?: string | null;
 }
 
 export interface GetBatchRequest {
@@ -156,7 +157,7 @@ export class BatchesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
+     * Every completed render in the batch, as a ZIP, by signature or by API key.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files. The signed `download_url` on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
      * Download Batch
      */
     async downloadBatchRaw(requestParameters: DownloadBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Blob>> {
@@ -168,6 +169,10 @@ export class BatchesApi extends runtime.BaseAPI {
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters['token'] != null) {
+            queryParameters['token'] = requestParameters['token'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -190,7 +195,7 @@ export class BatchesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
+     * Every completed render in the batch, as a ZIP, by signature or by API key.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files. The signed `download_url` on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
      * Download Batch
      */
     async downloadBatch(requestParameters: DownloadBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
@@ -199,7 +204,7 @@ export class BatchesApi extends runtime.BaseAPI {
     }
 
     /**
-     * A batch\'s status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
+     * A batch\'s status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item. Once `completed`, `download_url` is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until `expires_at`.
      * Get Batch
      */
     async getBatchRaw(requestParameters: GetBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BatchResponse>> {
@@ -233,7 +238,7 @@ export class BatchesApi extends runtime.BaseAPI {
     }
 
     /**
-     * A batch\'s status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
+     * A batch\'s status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item. Once `completed`, `download_url` is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until `expires_at`.
      * Get Batch
      */
     async getBatch(requestParameters: GetBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BatchResponse> {

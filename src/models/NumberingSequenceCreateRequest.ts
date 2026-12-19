@@ -26,7 +26,7 @@ export interface NumberingSequenceCreateRequest {
      */
     name: string;
     /**
-     * 
+     * The document type this sequence numbers. A document created without a `number` takes its number from the oldest sequence of its type.
      * @type {string}
      * @memberof NumberingSequenceCreateRequest
      */
@@ -69,7 +69,13 @@ export interface NumberingSequenceCreateRequest {
  */
 export const NumberingSequenceCreateRequestDocumentTypeEnum = {
     Invoice: 'invoice',
-    CreditNote: 'credit_note'
+    CreditNote: 'credit_note',
+    DebitNote: 'debit_note',
+    Quote: 'quote',
+    Receipt: 'receipt',
+    Proforma: 'proforma',
+    PurchaseOrder: 'purchase_order',
+    DeliveryNote: 'delivery_note'
 } as const;
 export type NumberingSequenceCreateRequestDocumentTypeEnum = typeof NumberingSequenceCreateRequestDocumentTypeEnum[keyof typeof NumberingSequenceCreateRequestDocumentTypeEnum];
 

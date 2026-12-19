@@ -53,6 +53,7 @@ export interface GetBusinessProfileRequest {
 export interface ListBusinessProfilesRequest {
     limit?: number;
     cursor?: string | null;
+    search?: string | null;
 }
 
 export interface UpdateBusinessProfileRequest {
@@ -203,7 +204,7 @@ export class BusinessProfilesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+     * List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty, and `search` by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
      * List Business Profiles
      */
     async listBusinessProfilesRaw(requestParameters: ListBusinessProfilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BusinessProfilesListResponse>> {
@@ -215,6 +216,10 @@ export class BusinessProfilesApi extends runtime.BaseAPI {
 
         if (requestParameters['cursor'] != null) {
             queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -238,7 +243,7 @@ export class BusinessProfilesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+     * List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty, and `search` by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
      * List Business Profiles
      */
     async listBusinessProfiles(requestParameters: ListBusinessProfilesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessProfilesListResponse> {

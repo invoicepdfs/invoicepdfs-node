@@ -81,11 +81,11 @@ export interface DocumentCreateRequest {
      */
     documentType?: DocumentCreateRequestDocumentTypeEnum;
     /**
-     * The document number as printed, such as `INV-2026-001`. Unique within your account: a number another document already holds is refused with 409.
+     * 
      * @type {string}
      * @memberof DocumentCreateRequest
      */
-    number: string;
+    number?: string | null;
     /**
      * The date the document is issued, `YYYY-MM-DD`.
      * @type {Date}
@@ -235,7 +235,6 @@ export type DocumentCreateRequestDocumentTypeEnum = typeof DocumentCreateRequest
  * Check if a given object implements the DocumentCreateRequest interface.
  */
 export function instanceOfDocumentCreateRequest(value: object): value is DocumentCreateRequest {
-    if (!('number' in value) || value['number'] === undefined) return false;
     if (!('issueDate' in value) || value['issueDate'] === undefined) return false;
     if (!('currency' in value) || value['currency'] === undefined) return false;
     if (!('businessProfileId' in value) || value['businessProfileId'] === undefined) return false;
@@ -255,7 +254,7 @@ export function DocumentCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'documentType': json['document_type'] == null ? undefined : json['document_type'],
-        'number': json['number'],
+        'number': json['number'] == null ? undefined : json['number'],
         'issueDate': (new Date(json['issue_date'])),
         'dueDate': json['due_date'] == null ? undefined : (new Date(json['due_date'])),
         'currency': json['currency'],

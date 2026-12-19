@@ -70,8 +70,32 @@ export interface WebhookEndpointCreatedOut {
      * @type {string}
      * @memberof WebhookEndpointCreatedOut
      */
-    secret: string;
+    secret: string | null;
+    /**
+     * Where the signing secret is: `response` — in `secret`, above; `dashboard` — withheld from a connector sign-in, and shown by rotating the secret on the dashboard's Webhooks page; `api_key` — withheld, and obtained by rotating it with an API key.
+     * @type {string}
+     * @memberof WebhookEndpointCreatedOut
+     */
+    secretDelivery?: WebhookEndpointCreatedOutSecretDeliveryEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof WebhookEndpointCreatedOut
+     */
+    secretNote?: string | null;
 }
+
+
+/**
+ * @export
+ */
+export const WebhookEndpointCreatedOutSecretDeliveryEnum = {
+    Response: 'response',
+    Dashboard: 'dashboard',
+    ApiKey: 'api_key'
+} as const;
+export type WebhookEndpointCreatedOutSecretDeliveryEnum = typeof WebhookEndpointCreatedOutSecretDeliveryEnum[keyof typeof WebhookEndpointCreatedOutSecretDeliveryEnum];
+
 
 /**
  * Check if a given object implements the WebhookEndpointCreatedOut interface.
@@ -105,6 +129,8 @@ export function WebhookEndpointCreatedOutFromJSONTyped(json: any, ignoreDiscrimi
         'createdAt': json['created_at'],
         'updatedAt': json['updated_at'],
         'secret': json['secret'],
+        'secretDelivery': json['secret_delivery'] == null ? undefined : json['secret_delivery'],
+        'secretNote': json['secret_note'] == null ? undefined : json['secret_note'],
     };
 }
 
@@ -122,6 +148,8 @@ export function WebhookEndpointCreatedOutToJSON(value?: WebhookEndpointCreatedOu
         'created_at': value['createdAt'],
         'updated_at': value['updatedAt'],
         'secret': value['secret'],
+        'secret_delivery': value['secretDelivery'],
+        'secret_note': value['secretNote'],
     };
 }
 

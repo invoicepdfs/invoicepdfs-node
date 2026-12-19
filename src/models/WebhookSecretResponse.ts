@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { WebhookSecretOut } from './WebhookSecretOut';
+import {
+    WebhookSecretOutFromJSON,
+    WebhookSecretOutFromJSONTyped,
+    WebhookSecretOutToJSON,
+} from './WebhookSecretOut';
+
 /**
  * 
  * @export
@@ -21,10 +28,10 @@ import { mapValues } from '../runtime';
 export interface WebhookSecretResponse {
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {WebhookSecretOut}
      * @memberof WebhookSecretResponse
      */
-    data: { [key: string]: any; };
+    data: WebhookSecretOut;
 }
 
 /**
@@ -45,7 +52,7 @@ export function WebhookSecretResponseFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'data': json['data'],
+        'data': WebhookSecretOutFromJSON(json['data']),
     };
 }
 
@@ -55,7 +62,7 @@ export function WebhookSecretResponseToJSON(value?: WebhookSecretResponse | null
     }
     return {
         
-        'data': value['data'],
+        'data': WebhookSecretOutToJSON(value['data']),
     };
 }
 

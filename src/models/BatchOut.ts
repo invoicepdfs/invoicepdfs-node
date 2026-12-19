@@ -92,6 +92,18 @@ export interface BatchOut {
      * @memberof BatchOut
      */
     completedAt?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BatchOut
+     */
+    downloadUrl?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BatchOut
+     */
+    expiresAt?: string | null;
 }
 
 /**
@@ -131,6 +143,8 @@ export function BatchOutFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'createdAt': json['created_at'],
         'updatedAt': json['updated_at'],
         'completedAt': json['completed_at'] == null ? undefined : json['completed_at'],
+        'downloadUrl': json['download_url'] == null ? undefined : json['download_url'],
+        'expiresAt': json['expires_at'] == null ? undefined : json['expires_at'],
     };
 }
 
@@ -151,6 +165,8 @@ export function BatchOutToJSON(value?: BatchOut | null): any {
         'created_at': value['createdAt'],
         'updated_at': value['updatedAt'],
         'completed_at': value['completedAt'],
+        'download_url': value['downloadUrl'],
+        'expires_at': value['expiresAt'],
     };
 }
 

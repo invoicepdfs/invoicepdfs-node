@@ -231,6 +231,7 @@ export * from './WebhookEndpointOut';
 export * from './WebhookEndpointPatchRequest';
 export * from './WebhookEndpointResponse';
 export * from './WebhookEndpointsListResponse';
+export * from './WebhookSecretOut';
 export * from './WebhookSecretResponse';
 export * from './WorkspaceCreateRequest';
 export * from './WorkspaceMemberCreateRequest';

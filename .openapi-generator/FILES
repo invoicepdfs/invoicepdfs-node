@@ -263,6 +263,7 @@ src/models/WebhookEndpointOut.ts
 src/models/WebhookEndpointPatchRequest.ts
 src/models/WebhookEndpointResponse.ts
 src/models/WebhookEndpointsListResponse.ts
+src/models/WebhookSecretOut.ts
 src/models/WebhookSecretResponse.ts
 src/models/WorkspaceCreateRequest.ts
 src/models/WorkspaceMemberCreateRequest.ts

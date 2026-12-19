@@ -52,6 +52,7 @@ export interface GetTaxRateRequest {
 export interface ListTaxRatesRequest {
     limit?: number;
     cursor?: string | null;
+    search?: string | null;
 }
 
 export interface UpdateTaxRateRequest {
@@ -209,6 +210,10 @@ export class TaxRatesApi extends runtime.BaseAPI {
 
         if (requestParameters['cursor'] != null) {
             queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
