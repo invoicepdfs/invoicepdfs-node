@@ -115,6 +115,7 @@ src/models/CustomerPatch.ts
 src/models/CustomerResponse.ts
 src/models/CustomersListResponse.ts
 src/models/DeliveriesListResponse.ts
+src/models/DeliveryEmail.ts
 src/models/DeliveryOut.ts
 src/models/DeliveryResponse.ts
 src/models/DeliverySendRequest.ts
@@ -128,6 +129,11 @@ src/models/DocumentCreateRequest.ts
 src/models/DocumentCustomFieldInput.ts
 src/models/DocumentDiscountInput.ts
 src/models/DocumentInvoiceDataInput.ts
+src/models/DocumentIssueOut.ts
+src/models/DocumentIssuePayee.ts
+src/models/DocumentIssueRequest.ts
+src/models/DocumentIssueResponse.ts
+src/models/DocumentIssueStep.ts
 src/models/DocumentLineItemInput.ts
 src/models/DocumentLineItemTaxInput.ts
 src/models/DocumentOut.ts

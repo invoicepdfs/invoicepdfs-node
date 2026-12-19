@@ -22,6 +22,8 @@ import type {
   DocumentCalculateRequest,
   DocumentCalculateResponse,
   DocumentCreateRequest,
+  DocumentIssueRequest,
+  DocumentIssueResponse,
   DocumentPatchRequest,
   DocumentRenderOptions,
   DocumentRenderRequest,
@@ -47,6 +49,10 @@ import {
     DocumentCalculateResponseToJSON,
     DocumentCreateRequestFromJSON,
     DocumentCreateRequestToJSON,
+    DocumentIssueRequestFromJSON,
+    DocumentIssueRequestToJSON,
+    DocumentIssueResponseFromJSON,
+    DocumentIssueResponseToJSON,
     DocumentPatchRequestFromJSON,
     DocumentPatchRequestToJSON,
     DocumentRenderOptionsFromJSON,
@@ -100,6 +106,12 @@ export interface FinalizeDocumentRequest {
 
 export interface GetDocumentRequest {
     documentId: string;
+}
+
+export interface IssueDocumentRequest {
+    documentId: string;
+    documentIssueRequest: DocumentIssueRequest;
+    idempotencyKey?: string | null;
 }
 
 export interface ListDocumentDeliveriesRequest {
@@ -528,6 +540,63 @@ export class DocumentsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are `finalize_document`, `create_document_render`, `send_document` and `mark_sent`. Takes a `draft` or `finalized` document. `email` is required: pass the recipients (`to`, optional `cc`, `bcc`, `subject`, `message`) to email it, or `null` to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; `steps` says what was done and what was skipped.  Refused with 409 for a document already sent (use `send_document` to email it again), already emailed, paid, void or archived, one whose number is a copy\'s placeholder (`-COPY`), or one another request is issuing right now. Send an `Idempotency-Key` to retry safely: the same key replays the first answer rather than emailing twice.  Returns `data`: the `document` as it now stands, the `render` with its signed `download_url`, the queued `delivery` (or null), `emailed`, the `payee` the PDF tells the customer to pay, and `steps`. Read `payee` and the recipients back to whoever asked for this before relying on it.
+     * Issue Document
+     */
+    async issueDocumentRaw(requestParameters: IssueDocumentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DocumentIssueResponse>> {
+        if (requestParameters['documentId'] == null) {
+            throw new runtime.RequiredError(
+                'documentId',
+                'Required parameter "documentId" was null or undefined when calling issueDocument().'
+            );
+        }
+
+        if (requestParameters['documentIssueRequest'] == null) {
+            throw new runtime.RequiredError(
+                'documentIssueRequest',
+                'Required parameter "documentIssueRequest" was null or undefined when calling issueDocument().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/documents/{document_id}/issue`.replace(`{${"document_id"}}`, encodeURIComponent(String(requestParameters['documentId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: DocumentIssueRequestToJSON(requestParameters['documentIssueRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DocumentIssueResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are `finalize_document`, `create_document_render`, `send_document` and `mark_sent`. Takes a `draft` or `finalized` document. `email` is required: pass the recipients (`to`, optional `cc`, `bcc`, `subject`, `message`) to email it, or `null` to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; `steps` says what was done and what was skipped.  Refused with 409 for a document already sent (use `send_document` to email it again), already emailed, paid, void or archived, one whose number is a copy\'s placeholder (`-COPY`), or one another request is issuing right now. Send an `Idempotency-Key` to retry safely: the same key replays the first answer rather than emailing twice.  Returns `data`: the `document` as it now stands, the `render` with its signed `download_url`, the queued `delivery` (or null), `emailed`, the `payee` the PDF tells the customer to pay, and `steps`. Read `payee` and the recipients back to whoever asked for this before relying on it.
+     * Issue Document
+     */
+    async issueDocument(requestParameters: IssueDocumentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DocumentIssueResponse> {
+        const response = await this.issueDocumentRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
      * List Document Deliveries
      */
@@ -853,7 +922,7 @@ export class DocumentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
+     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized. To finalize and send in one call, use `issue_document`. A `draft`, `void` or `archived` document is refused with 409. With `attach_pdf` true (the default) the final PDF is attached: the newest render made since the document was finalized, or, when there is none (only a draft preview, or no render at all), a fresh one made now, which counts one render against the monthly quota. A draft preview is never emailed. Send `attach_pdf: false` to email without a PDF. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
      * Send Document
      */
     async sendDocumentRaw(requestParameters: SendDocumentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponse>> {
@@ -897,7 +966,7 @@ export class DocumentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
+     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized. To finalize and send in one call, use `issue_document`. A `draft`, `void` or `archived` document is refused with 409. With `attach_pdf` true (the default) the final PDF is attached: the newest render made since the document was finalized, or, when there is none (only a draft preview, or no render at all), a fresh one made now, which counts one render against the monthly quota. A draft preview is never emailed. Send `attach_pdf: false` to email without a PDF. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
      * Send Document
      */
     async sendDocument(requestParameters: SendDocumentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponse> {
