@@ -56,6 +56,7 @@ export type DocumentIssueStepStepEnum = typeof DocumentIssueStepStepEnum[keyof t
  */
 export const DocumentIssueStepOutcomeEnum = {
     Done: 'done',
+    Pending: 'pending',
     Skipped: 'skipped'
 } as const;
 export type DocumentIssueStepOutcomeEnum = typeof DocumentIssueStepOutcomeEnum[keyof typeof DocumentIssueStepOutcomeEnum];

@@ -92,6 +92,12 @@ export interface DeliveryOut {
      * @memberof DeliveryOut
      */
     sentAt?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof DeliveryOut
+     */
+    errorMessage?: string | null;
 }
 
 /**
@@ -131,6 +137,7 @@ export function DeliveryOutFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'status': DeliveryStatusFromJSON(json['status']),
         'createdAt': json['created_at'],
         'sentAt': json['sent_at'] == null ? undefined : json['sent_at'],
+        'errorMessage': json['error_message'] == null ? undefined : json['error_message'],
     };
 }
 
@@ -151,6 +158,7 @@ export function DeliveryOutToJSON(value?: DeliveryOut | null): any {
         'status': DeliveryStatusToJSON(value['status']),
         'created_at': value['createdAt'],
         'sent_at': value['sentAt'],
+        'error_message': value['errorMessage'],
     };
 }
 
