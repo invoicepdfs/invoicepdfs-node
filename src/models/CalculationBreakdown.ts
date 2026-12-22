@@ -62,6 +62,30 @@ export interface CalculationBreakdown {
      * @memberof CalculationBreakdown
      */
     total: Money;
+    /**
+     * 
+     * @type {Money}
+     * @memberof CalculationBreakdown
+     */
+    grossSubtotal?: Money | null;
+    /**
+     * 
+     * @type {Money}
+     * @memberof CalculationBreakdown
+     */
+    printedDiscountTotal?: Money | null;
+    /**
+     * 
+     * @type {Money}
+     * @memberof CalculationBreakdown
+     */
+    exclusiveTaxTotal?: Money | null;
+    /**
+     * 
+     * @type {Money}
+     * @memberof CalculationBreakdown
+     */
+    inclusiveTaxTotal?: Money | null;
 }
 
 /**
@@ -92,6 +116,10 @@ export function CalculationBreakdownFromJSONTyped(json: any, ignoreDiscriminator
         'taxTotal': MoneyFromJSON(json['tax_total']),
         'shippingTotal': MoneyFromJSON(json['shipping_total']),
         'total': MoneyFromJSON(json['total']),
+        'grossSubtotal': json['gross_subtotal'] == null ? undefined : MoneyFromJSON(json['gross_subtotal']),
+        'printedDiscountTotal': json['printed_discount_total'] == null ? undefined : MoneyFromJSON(json['printed_discount_total']),
+        'exclusiveTaxTotal': json['exclusive_tax_total'] == null ? undefined : MoneyFromJSON(json['exclusive_tax_total']),
+        'inclusiveTaxTotal': json['inclusive_tax_total'] == null ? undefined : MoneyFromJSON(json['inclusive_tax_total']),
     };
 }
 
@@ -107,6 +135,10 @@ export function CalculationBreakdownToJSON(value?: CalculationBreakdown | null):
         'tax_total': MoneyToJSON(value['taxTotal']),
         'shipping_total': MoneyToJSON(value['shippingTotal']),
         'total': MoneyToJSON(value['total']),
+        'gross_subtotal': MoneyToJSON(value['grossSubtotal']),
+        'printed_discount_total': MoneyToJSON(value['printedDiscountTotal']),
+        'exclusive_tax_total': MoneyToJSON(value['exclusiveTaxTotal']),
+        'inclusive_tax_total': MoneyToJSON(value['inclusiveTaxTotal']),
     };
 }
 

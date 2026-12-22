@@ -80,6 +80,24 @@ export interface InvoiceTotalsOut {
      * @memberof InvoiceTotalsOut
      */
     totalsDrift?: MoneyOut | null;
+    /**
+     * 
+     * @type {MoneyOut}
+     * @memberof InvoiceTotalsOut
+     */
+    printedDiscountTotal?: MoneyOut | null;
+    /**
+     * 
+     * @type {MoneyOut}
+     * @memberof InvoiceTotalsOut
+     */
+    exclusiveTaxTotal?: MoneyOut | null;
+    /**
+     * 
+     * @type {MoneyOut}
+     * @memberof InvoiceTotalsOut
+     */
+    inclusiveTaxTotal?: MoneyOut | null;
 }
 
 /**
@@ -113,6 +131,9 @@ export function InvoiceTotalsOutFromJSONTyped(json: any, ignoreDiscriminator: bo
         'total': MoneyOutFromJSON(json['total']),
         'recomputedTotal': json['recomputed_total'] == null ? undefined : MoneyOutFromJSON(json['recomputed_total']),
         'totalsDrift': json['totals_drift'] == null ? undefined : MoneyOutFromJSON(json['totals_drift']),
+        'printedDiscountTotal': json['printed_discount_total'] == null ? undefined : MoneyOutFromJSON(json['printed_discount_total']),
+        'exclusiveTaxTotal': json['exclusive_tax_total'] == null ? undefined : MoneyOutFromJSON(json['exclusive_tax_total']),
+        'inclusiveTaxTotal': json['inclusive_tax_total'] == null ? undefined : MoneyOutFromJSON(json['inclusive_tax_total']),
     };
 }
 
@@ -131,6 +152,9 @@ export function InvoiceTotalsOutToJSON(value?: InvoiceTotalsOut | null): any {
         'total': MoneyOutToJSON(value['total']),
         'recomputed_total': MoneyOutToJSON(value['recomputedTotal']),
         'totals_drift': MoneyOutToJSON(value['totalsDrift']),
+        'printed_discount_total': MoneyOutToJSON(value['printedDiscountTotal']),
+        'exclusive_tax_total': MoneyOutToJSON(value['exclusiveTaxTotal']),
+        'inclusive_tax_total': MoneyOutToJSON(value['inclusiveTaxTotal']),
     };
 }
 
