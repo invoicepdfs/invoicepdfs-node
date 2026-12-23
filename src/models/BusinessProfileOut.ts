@@ -13,12 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { PostalAddress } from './PostalAddress';
+import type { StoredPostalAddress } from './StoredPostalAddress';
 import {
-    PostalAddressFromJSON,
-    PostalAddressFromJSONTyped,
-    PostalAddressToJSON,
-} from './PostalAddress';
+    StoredPostalAddressFromJSON,
+    StoredPostalAddressFromJSONTyped,
+    StoredPostalAddressToJSON,
+} from './StoredPostalAddress';
 import type { ElectronicAddress } from './ElectronicAddress';
 import {
     ElectronicAddressFromJSON,
@@ -82,10 +82,10 @@ export interface BusinessProfileOut {
     taxId?: string | null;
     /**
      * 
-     * @type {PostalAddress}
+     * @type {StoredPostalAddress}
      * @memberof BusinessProfileOut
      */
-    address?: PostalAddress | null;
+    address?: StoredPostalAddress | null;
     /**
      * 
      * @type {InvoiceBankAccountInput}
@@ -170,7 +170,7 @@ export function BusinessProfileOutFromJSONTyped(json: any, ignoreDiscriminator: 
         'phone': json['phone'] == null ? undefined : json['phone'],
         'website': json['website'] == null ? undefined : json['website'],
         'taxId': json['tax_id'] == null ? undefined : json['tax_id'],
-        'address': json['address'] == null ? undefined : PostalAddressFromJSON(json['address']),
+        'address': json['address'] == null ? undefined : StoredPostalAddressFromJSON(json['address']),
         'bankAccount': json['bank_account'] == null ? undefined : InvoiceBankAccountInputFromJSON(json['bank_account']),
         'electronicAddress': json['electronic_address'] == null ? undefined : ElectronicAddressFromJSON(json['electronic_address']),
         'defaultCurrency': json['default_currency'] == null ? undefined : json['default_currency'],
@@ -196,7 +196,7 @@ export function BusinessProfileOutToJSON(value?: BusinessProfileOut | null): any
         'phone': value['phone'],
         'website': value['website'],
         'tax_id': value['taxId'],
-        'address': PostalAddressToJSON(value['address']),
+        'address': StoredPostalAddressToJSON(value['address']),
         'bank_account': InvoiceBankAccountInputToJSON(value['bankAccount']),
         'electronic_address': ElectronicAddressToJSON(value['electronicAddress']),
         'default_currency': value['defaultCurrency'],

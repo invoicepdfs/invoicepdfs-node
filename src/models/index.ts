@@ -185,6 +185,7 @@ export * from './StatsCounts';
 export * from './StatsOverview';
 export * from './StatsRecentInvoice';
 export * from './StatsResponse';
+export * from './StoredPostalAddress';
 export * from './TaxCategory';
 export * from './TaxRateCreateRequest';
 export * from './TaxRateOut';

@@ -46,7 +46,7 @@ import {
 export class ReferenceApi extends runtime.BaseAPI {
 
     /**
-     * The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+     * The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address\'s `country` is refused with a 422.
      * List Countries
      */
     async listCountriesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountriesListResponse>> {
@@ -65,7 +65,7 @@ export class ReferenceApi extends runtime.BaseAPI {
     }
 
     /**
-     * The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+     * The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address\'s `country` is refused with a 422.
      * List Countries
      */
     async listCountries(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountriesListResponse> {

@@ -13,12 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { PostalAddress } from './PostalAddress';
+import type { StoredPostalAddress } from './StoredPostalAddress';
 import {
-    PostalAddressFromJSON,
-    PostalAddressFromJSONTyped,
-    PostalAddressToJSON,
-} from './PostalAddress';
+    StoredPostalAddressFromJSON,
+    StoredPostalAddressFromJSONTyped,
+    StoredPostalAddressToJSON,
+} from './StoredPostalAddress';
 import type { ElectronicAddress } from './ElectronicAddress';
 import {
     ElectronicAddressFromJSON,
@@ -64,16 +64,16 @@ export interface CustomerOut {
     taxId?: string | null;
     /**
      * 
-     * @type {PostalAddress}
+     * @type {StoredPostalAddress}
      * @memberof CustomerOut
      */
-    billingAddress?: PostalAddress | null;
+    billingAddress?: StoredPostalAddress | null;
     /**
      * 
-     * @type {PostalAddress}
+     * @type {StoredPostalAddress}
      * @memberof CustomerOut
      */
-    shippingAddress?: PostalAddress | null;
+    shippingAddress?: StoredPostalAddress | null;
     /**
      * 
      * @type {ElectronicAddress}
@@ -132,8 +132,8 @@ export function CustomerOutFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'email': json['email'] == null ? undefined : json['email'],
         'phone': json['phone'] == null ? undefined : json['phone'],
         'taxId': json['tax_id'] == null ? undefined : json['tax_id'],
-        'billingAddress': json['billing_address'] == null ? undefined : PostalAddressFromJSON(json['billing_address']),
-        'shippingAddress': json['shipping_address'] == null ? undefined : PostalAddressFromJSON(json['shipping_address']),
+        'billingAddress': json['billing_address'] == null ? undefined : StoredPostalAddressFromJSON(json['billing_address']),
+        'shippingAddress': json['shipping_address'] == null ? undefined : StoredPostalAddressFromJSON(json['shipping_address']),
         'electronicAddress': json['electronic_address'] == null ? undefined : ElectronicAddressFromJSON(json['electronic_address']),
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
         'id': json['id'],
@@ -153,8 +153,8 @@ export function CustomerOutToJSON(value?: CustomerOut | null): any {
         'email': value['email'],
         'phone': value['phone'],
         'tax_id': value['taxId'],
-        'billing_address': PostalAddressToJSON(value['billingAddress']),
-        'shipping_address': PostalAddressToJSON(value['shippingAddress']),
+        'billing_address': StoredPostalAddressToJSON(value['billingAddress']),
+        'shipping_address': StoredPostalAddressToJSON(value['shippingAddress']),
         'electronic_address': ElectronicAddressToJSON(value['electronicAddress']),
         'metadata': value['metadata'],
         'id': value['id'],
