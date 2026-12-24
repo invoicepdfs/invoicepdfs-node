@@ -36,6 +36,24 @@ export interface AuthMeAccount {
      * @type {string}
      * @memberof AuthMeAccount
      */
+    email?: string | null;
+    /**
+     * Whether a Google or password sign-in has shown this account's email verified.
+     * @type {boolean}
+     * @memberof AuthMeAccount
+     */
+    emailVerified?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof AuthMeAccount
+     */
+    createdAt: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AuthMeAccount
+     */
     planId: string;
     /**
      * 
@@ -51,6 +69,7 @@ export interface AuthMeAccount {
 export function instanceOfAuthMeAccount(value: object): value is AuthMeAccount {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
+    if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('planId' in value) || value['planId'] === undefined) return false;
     if (!('planName' in value) || value['planName'] === undefined) return false;
     return true;
@@ -68,6 +87,9 @@ export function AuthMeAccountFromJSONTyped(json: any, ignoreDiscriminator: boole
         
         'id': json['id'],
         'name': json['name'],
+        'email': json['email'] == null ? undefined : json['email'],
+        'emailVerified': json['email_verified'] == null ? undefined : json['email_verified'],
+        'createdAt': json['created_at'],
         'planId': json['plan_id'],
         'planName': json['plan_name'],
     };
@@ -81,6 +103,9 @@ export function AuthMeAccountToJSON(value?: AuthMeAccount | null): any {
         
         'id': value['id'],
         'name': value['name'],
+        'email': value['email'],
+        'email_verified': value['emailVerified'],
+        'created_at': value['createdAt'],
         'plan_id': value['planId'],
         'plan_name': value['planName'],
     };

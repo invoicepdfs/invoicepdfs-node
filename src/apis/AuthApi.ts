@@ -347,7 +347,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update the authenticated account\'s name or email.
+     * Update the authenticated account\'s name.  The email is the sign-in address: a request that carries `email` is refused whole with 422, and nothing in it is applied.
      * Update Current User
      */
     async updateCurrentUserRaw(requestParameters: UpdateCurrentUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthMeResponse>> {
@@ -384,7 +384,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update the authenticated account\'s name or email.
+     * Update the authenticated account\'s name.  The email is the sign-in address: a request that carries `email` is refused whole with 422, and nothing in it is applied.
      * Update Current User
      */
     async updateCurrentUser(requestParameters: UpdateCurrentUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthMeResponse> {
