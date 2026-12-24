@@ -85,7 +85,7 @@ export interface UpdateCurrentUserRequest {
 export class AuthApi extends runtime.BaseAPI {
 
     /**
-     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token\'s email must be verified (403 `email_not_verified` otherwise).
      * Exchange Auth Token
      */
     async exchangeAuthTokenRaw(requestParameters: ExchangeAuthTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthTokenResponse>> {
@@ -114,7 +114,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token\'s email must be verified (403 `email_not_verified` otherwise).
      * Exchange Auth Token
      */
     async exchangeAuthToken(requestParameters: ExchangeAuthTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthTokenResponse> {
@@ -233,7 +233,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token\'s email must be verified (403 `email_not_verified` otherwise), and the account is named from the token; `name` is ignored.
      * Register
      */
     async registerRaw(requestParameters: RegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthRegisterResponse>> {
@@ -262,7 +262,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token\'s email must be verified (403 `email_not_verified` otherwise), and the account is named from the token; `name` is ignored.
      * Register
      */
     async register(requestParameters: RegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthRegisterResponse> {
