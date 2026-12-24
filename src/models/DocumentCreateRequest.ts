@@ -111,13 +111,13 @@ export interface DocumentCreateRequest {
      */
     locale?: string | null;
     /**
-     * The `id` of the business profile to issue as (starts `biz_`): the seller printed on the document. An id not on your account is refused with 404.
+     * The `id` of the business profile to issue as (starts `biz_`): the seller printed on the document, or the buyer on a `purchase_order`, which you send to a supplier. An id not on your account is refused with 404.
      * @type {string}
      * @memberof DocumentCreateRequest
      */
     businessProfileId: string;
     /**
-     * The `id` of the stored customer to bill (starts `cus_`): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.
+     * The `id` of the stored customer the document is addressed to (starts `cus_`): the buyer printed on the document, with their billing address, or the supplier on a `purchase_order`. An id not on your account is refused with 404.
      * @type {string}
      * @memberof DocumentCreateRequest
      */
