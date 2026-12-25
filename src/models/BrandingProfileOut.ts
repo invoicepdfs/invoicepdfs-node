@@ -81,6 +81,12 @@ export interface BrandingProfileOut {
     hideInvoicepdfsBranding: boolean;
     /**
      * 
+     * @type {boolean}
+     * @memberof BrandingProfileOut
+     */
+    showHeaderTotal?: boolean;
+    /**
+     * 
      * @type {string}
      * @memberof BrandingProfileOut
      */
@@ -129,6 +135,7 @@ export function BrandingProfileOutFromJSONTyped(json: any, ignoreDiscriminator: 
         'headerText': json['header_text'] == null ? undefined : json['header_text'],
         'footerText': json['footer_text'],
         'hideInvoicepdfsBranding': json['hide_invoicepdfs_branding'],
+        'showHeaderTotal': json['show_header_total'] == null ? undefined : json['show_header_total'],
         'createdAt': json['created_at'],
         'updatedAt': json['updated_at'],
     };
@@ -150,6 +157,7 @@ export function BrandingProfileOutToJSON(value?: BrandingProfileOut | null): any
         'header_text': value['headerText'],
         'footer_text': value['footerText'],
         'hide_invoicepdfs_branding': value['hideInvoicepdfsBranding'],
+        'show_header_total': value['showHeaderTotal'],
         'created_at': value['createdAt'],
         'updated_at': value['updatedAt'],
     };

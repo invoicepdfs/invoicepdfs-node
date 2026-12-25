@@ -55,6 +55,12 @@ export interface DocumentBrandingInput {
      * @memberof DocumentBrandingInput
      */
     hideInvoicepdfsBranding?: boolean;
+    /**
+     * Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as `tpl_refined`, or on a delivery note, which prints no amounts.
+     * @type {boolean}
+     * @memberof DocumentBrandingInput
+     */
+    showHeaderTotal?: boolean;
 }
 
 /**
@@ -80,6 +86,7 @@ export function DocumentBrandingInputFromJSONTyped(json: any, ignoreDiscriminato
         'fontFamily': json['font_family'] == null ? undefined : json['font_family'],
         'footerText': json['footer_text'] == null ? undefined : json['footer_text'],
         'hideInvoicepdfsBranding': json['hide_invoicepdfs_branding'] == null ? undefined : json['hide_invoicepdfs_branding'],
+        'showHeaderTotal': json['show_header_total'] == null ? undefined : json['show_header_total'],
     };
 }
 
@@ -95,6 +102,7 @@ export function DocumentBrandingInputToJSON(value?: DocumentBrandingInput | null
         'font_family': value['fontFamily'],
         'footer_text': value['footerText'],
         'hide_invoicepdfs_branding': value['hideInvoicepdfsBranding'],
+        'show_header_total': value['showHeaderTotal'],
     };
 }
 
