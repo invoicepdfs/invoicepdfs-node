@@ -39,7 +39,7 @@ export interface TemplateCreateRequest {
      */
     description?: string | null;
     /**
-     * The built-in design this template adjusts: `tpl_modern` (the default), `tpl_classic`, `tpl_minimal`, `tpl_bold`, `tpl_compact` or `tpl_refined`. Any other id is refused, and it cannot be changed later.
+     * The built-in design this template adjusts, `tpl_graphite` by default. `GET /templates` lists them all. One that does not exist is saved as the default. It cannot be changed later.
      * @type {string}
      * @memberof TemplateCreateRequest
      */

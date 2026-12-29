@@ -23,11 +23,11 @@ import { mapValues } from '../runtime';
  */
 export interface DocumentRenderOptions {
     /**
-     * Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
+     * 
      * @type {string}
      * @memberof DocumentRenderOptions
      */
-    templateId?: string;
+    templateId?: string | null;
     /**
      * 
      * @type {number}

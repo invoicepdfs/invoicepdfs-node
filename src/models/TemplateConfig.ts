@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TemplateStyle } from './TemplateStyle';
+import {
+    TemplateStyleFromJSON,
+    TemplateStyleFromJSONTyped,
+    TemplateStyleToJSON,
+} from './TemplateStyle';
+
 /**
  * What a custom template is: a built-in design plus the brand to render it in.
  * 
@@ -61,6 +68,12 @@ export interface TemplateConfig {
      * @memberof TemplateConfig
      */
     footerText?: string | null;
+    /**
+     * 
+     * @type {TemplateStyle}
+     * @memberof TemplateConfig
+     */
+    style?: TemplateStyle | null;
 }
 
 /**
@@ -85,6 +98,7 @@ export function TemplateConfigFromJSONTyped(json: any, ignoreDiscriminator: bool
         'fontFamily': json['font_family'] == null ? undefined : json['font_family'],
         'headerText': json['header_text'] == null ? undefined : json['header_text'],
         'footerText': json['footer_text'] == null ? undefined : json['footer_text'],
+        'style': json['style'] == null ? undefined : TemplateStyleFromJSON(json['style']),
     };
 }
 
@@ -99,6 +113,7 @@ export function TemplateConfigToJSON(value?: TemplateConfig | null): any {
         'font_family': value['fontFamily'],
         'header_text': value['headerText'],
         'footer_text': value['footerText'],
+        'style': TemplateStyleToJSON(value['style']),
     };
 }
 

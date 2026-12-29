@@ -212,6 +212,12 @@ export interface DocumentCreateRequest {
      * @memberof DocumentCreateRequest
      */
     brandingProfileId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentCreateRequest
+     */
+    templateId?: string | null;
 }
 
 
@@ -276,6 +282,7 @@ export function DocumentCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
         'payment': json['payment'] == null ? undefined : InvoicePaymentInputFromJSON(json['payment']),
         'branding': json['branding'] == null ? undefined : InvoiceBrandingInputFromJSON(json['branding']),
         'brandingProfileId': json['branding_profile_id'] == null ? undefined : json['branding_profile_id'],
+        'templateId': json['template_id'] == null ? undefined : json['template_id'],
     };
 }
 
@@ -308,6 +315,7 @@ export function DocumentCreateRequestToJSON(value?: DocumentCreateRequest | null
         'payment': InvoicePaymentInputToJSON(value['payment']),
         'branding': InvoiceBrandingInputToJSON(value['branding']),
         'branding_profile_id': value['brandingProfileId'],
+        'template_id': value['templateId'],
     };
 }
 

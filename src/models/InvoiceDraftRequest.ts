@@ -200,6 +200,12 @@ export interface InvoiceDraftRequest {
      * @memberof InvoiceDraftRequest
      */
     branding?: InvoiceBrandingInput | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof InvoiceDraftRequest
+     */
+    templateId?: string | null;
 }
 
 
@@ -263,6 +269,7 @@ export function InvoiceDraftRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'customFields': json['custom_fields'] == null ? undefined : ((json['custom_fields'] as Array<any>).map(InvoiceCustomFieldInputFromJSON)),
         'payment': json['payment'] == null ? undefined : InvoicePaymentInputFromJSON(json['payment']),
         'branding': json['branding'] == null ? undefined : InvoiceBrandingInputFromJSON(json['branding']),
+        'templateId': json['template_id'] == null ? undefined : json['template_id'],
     };
 }
 
@@ -293,6 +300,7 @@ export function InvoiceDraftRequestToJSON(value?: InvoiceDraftRequest | null): a
         'custom_fields': value['customFields'] == null ? undefined : ((value['customFields'] as Array<any>).map(InvoiceCustomFieldInputToJSON)),
         'payment': InvoicePaymentInputToJSON(value['payment']),
         'branding': InvoiceBrandingInputToJSON(value['branding']),
+        'template_id': value['templateId'],
     };
 }
 

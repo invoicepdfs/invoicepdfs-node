@@ -70,9 +70,20 @@ export interface GetTemplateRequest {
     templateId: string;
 }
 
+export interface GetTemplatePreviewRequest {
+    templateId: string;
+}
+
 export interface ListCustomTemplatesRequest {
     limit?: number;
     cursor?: string | null;
+}
+
+export interface ListTemplatesRequest {
+    search?: string | null;
+    category?: ListTemplatesCategoryEnum;
+    color?: ListTemplatesColorEnum;
+    limit?: number | null;
 }
 
 export interface PreviewTemplateRequest {
@@ -143,7 +154,7 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a custom template.  `409` if a document or a recurring schedule still names it.
+     * Remove a custom template.  `409` while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
      * Delete Template
      */
     async deleteTemplateRaw(requestParameters: DeleteTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -177,7 +188,7 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a custom template.  `409` if a document or a recurring schedule still names it.
+     * Remove a custom template.  `409` while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
      * Delete Template
      */
     async deleteTemplate(requestParameters: DeleteTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -228,7 +239,7 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * One built-in template: its id, name and the options it accepts.
+     * One built-in template: what it looks like and every setting it uses.
      * Get Builtin Template
      */
     async getBuiltinTemplateRaw(requestParameters: GetBuiltinTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TemplateDetailResponse>> {
@@ -262,7 +273,7 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * One built-in template: its id, name and the options it accepts.
+     * One built-in template: what it looks like and every setting it uses.
      * Get Builtin Template
      */
     async getBuiltinTemplate(requestParameters: GetBuiltinTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TemplateDetailResponse> {
@@ -314,7 +325,7 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * One built-in template: its id, name and the options it accepts.
+     * One built-in template: what it looks like and every setting it uses.  `data.config` holds the settings. To make a design of your own from it, call `create_template` with this `template_id` as `base_template_id` and only the settings to change in `config`.
      * Get Template
      */
     async getTemplateRaw(requestParameters: GetTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TemplateDetailResponse>> {
@@ -348,11 +359,54 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * One built-in template: its id, name and the options it accepts.
+     * One built-in template: what it looks like and every setting it uses.  `data.config` holds the settings. To make a design of your own from it, call `create_template` with this `template_id` as `base_template_id` and only the settings to change in `config`.
      * Get Template
      */
     async getTemplate(requestParameters: GetTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TemplateDetailResponse> {
         const response = await this.getTemplateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use `preview_template`, which does use a render.
+     * Get Template Preview
+     */
+    async getTemplatePreviewRaw(requestParameters: GetTemplatePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Blob>> {
+        if (requestParameters['templateId'] == null) {
+            throw new runtime.RequiredError(
+                'templateId',
+                'Required parameter "templateId" was null or undefined when calling getTemplatePreview().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/api/v1/templates/{template_id}/preview`.replace(`{${"template_id"}}`, encodeURIComponent(String(requestParameters['templateId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.BlobApiResponse(response);
+    }
+
+    /**
+     * See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use `preview_template`, which does use a render.
+     * Get Template Preview
+     */
+    async getTemplatePreview(requestParameters: GetTemplatePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
+        const response = await this.getTemplatePreviewRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -401,11 +455,27 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. There are almost 200, so narrow them with `search`, `category` or `color`, and offer the user a few. `get_template_preview` shows what one looks like. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, each design with its `template_id` (such as `tpl_graphite`), `name`, a one-line `description`, `colors`, `tags` and a public `preview_url` to show the user. `pagination.has_more` says whether `limit` left some out.
      * List Templates
      */
-    async listTemplatesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TemplatesListResponse>> {
+    async listTemplatesRaw(requestParameters: ListTemplatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TemplatesListResponse>> {
         const queryParameters: any = {};
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['category'] != null) {
+            queryParameters['category'] = requestParameters['category'];
+        }
+
+        if (requestParameters['color'] != null) {
+            queryParameters['color'] = requestParameters['color'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -428,11 +498,11 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. There are almost 200, so narrow them with `search`, `category` or `color`, and offer the user a few. `get_template_preview` shows what one looks like. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, each design with its `template_id` (such as `tpl_graphite`), `name`, a one-line `description`, `colors`, `tags` and a public `preview_url` to show the user. `pagination.has_more` says whether `limit` left some out.
      * List Templates
      */
-    async listTemplates(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TemplatesListResponse> {
-        const response = await this.listTemplatesRaw(initOverrides);
+    async listTemplates(requestParameters: ListTemplatesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TemplatesListResponse> {
+        const response = await this.listTemplatesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -594,3 +664,29 @@ export class TemplatesApi extends runtime.BaseAPI {
     }
 
 }
+
+/**
+ * @export
+ */
+export const ListTemplatesCategoryEnum = {
+    Basic: 'basic',
+    Colorful: 'colorful'
+} as const;
+export type ListTemplatesCategoryEnum = typeof ListTemplatesCategoryEnum[keyof typeof ListTemplatesCategoryEnum];
+/**
+ * @export
+ */
+export const ListTemplatesColorEnum = {
+    Black: 'black',
+    Grey: 'grey',
+    Brown: 'brown',
+    Blue: 'blue',
+    Teal: 'teal',
+    Green: 'green',
+    Red: 'red',
+    Orange: 'orange',
+    Purple: 'purple',
+    Yellow: 'yellow',
+    Pink: 'pink'
+} as const;
+export type ListTemplatesColorEnum = typeof ListTemplatesColorEnum[keyof typeof ListTemplatesColorEnum];

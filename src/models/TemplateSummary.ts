@@ -32,6 +32,42 @@ export interface TemplateSummary {
      */
     name: string;
     /**
+     * What the design looks like, in one line.
+     * @type {string}
+     * @memberof TemplateSummary
+     */
+    description: string;
+    /**
+     * `basic` is plain on white paper; `colorful` has tinted paper or filled areas.
+     * @type {string}
+     * @memberof TemplateSummary
+     */
+    category: TemplateSummaryCategoryEnum;
+    /**
+     * The colours it shows, the main one first.
+     * @type {Array<string>}
+     * @memberof TemplateSummary
+     */
+    colors: Array<TemplateSummaryColorsEnum>;
+    /**
+     * Its typeface and layout, such as `serif`, `striped rows` or `side column`.
+     * @type {Array<string>}
+     * @memberof TemplateSummary
+     */
+    tags: Array<string>;
+    /**
+     * A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.
+     * @type {string}
+     * @memberof TemplateSummary
+     */
+    previewUrl: string;
+    /**
+     * The same picture, 400 pixels wide. Public.
+     * @type {string}
+     * @memberof TemplateSummary
+     */
+    thumbnailUrl: string;
+    /**
      * 
      * @type {string}
      * @memberof TemplateSummary
@@ -39,6 +75,33 @@ export interface TemplateSummary {
     documentType?: TemplateSummaryDocumentTypeEnum;
 }
 
+
+/**
+ * @export
+ */
+export const TemplateSummaryCategoryEnum = {
+    Basic: 'basic',
+    Colorful: 'colorful'
+} as const;
+export type TemplateSummaryCategoryEnum = typeof TemplateSummaryCategoryEnum[keyof typeof TemplateSummaryCategoryEnum];
+
+/**
+ * @export
+ */
+export const TemplateSummaryColorsEnum = {
+    Black: 'black',
+    Grey: 'grey',
+    Brown: 'brown',
+    Blue: 'blue',
+    Teal: 'teal',
+    Green: 'green',
+    Red: 'red',
+    Orange: 'orange',
+    Purple: 'purple',
+    Yellow: 'yellow',
+    Pink: 'pink'
+} as const;
+export type TemplateSummaryColorsEnum = typeof TemplateSummaryColorsEnum[keyof typeof TemplateSummaryColorsEnum];
 
 /**
  * @export
@@ -55,6 +118,12 @@ export type TemplateSummaryDocumentTypeEnum = typeof TemplateSummaryDocumentType
 export function instanceOfTemplateSummary(value: object): value is TemplateSummary {
     if (!('templateId' in value) || value['templateId'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
+    if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('category' in value) || value['category'] === undefined) return false;
+    if (!('colors' in value) || value['colors'] === undefined) return false;
+    if (!('tags' in value) || value['tags'] === undefined) return false;
+    if (!('previewUrl' in value) || value['previewUrl'] === undefined) return false;
+    if (!('thumbnailUrl' in value) || value['thumbnailUrl'] === undefined) return false;
     return true;
 }
 
@@ -70,6 +139,12 @@ export function TemplateSummaryFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'templateId': json['template_id'],
         'name': json['name'],
+        'description': json['description'],
+        'category': json['category'],
+        'colors': json['colors'],
+        'tags': json['tags'],
+        'previewUrl': json['preview_url'],
+        'thumbnailUrl': json['thumbnail_url'],
         'documentType': json['document_type'] == null ? undefined : json['document_type'],
     };
 }
@@ -82,6 +157,12 @@ export function TemplateSummaryToJSON(value?: TemplateSummary | null): any {
         
         'template_id': value['templateId'],
         'name': value['name'],
+        'description': value['description'],
+        'category': value['category'],
+        'colors': value['colors'],
+        'tags': value['tags'],
+        'preview_url': value['previewUrl'],
+        'thumbnail_url': value['thumbnailUrl'],
         'document_type': value['documentType'],
     };
 }

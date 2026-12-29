@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TemplateConfig } from './TemplateConfig';
+import {
+    TemplateConfigFromJSON,
+    TemplateConfigFromJSONTyped,
+    TemplateConfigToJSON,
+} from './TemplateConfig';
+
 /**
  * 
  * @export
@@ -32,6 +39,42 @@ export interface TemplateDetail {
      */
     name: string;
     /**
+     * What the design looks like, in one line.
+     * @type {string}
+     * @memberof TemplateDetail
+     */
+    description: string;
+    /**
+     * `basic` is plain on white paper; `colorful` has tinted paper or filled areas.
+     * @type {string}
+     * @memberof TemplateDetail
+     */
+    category: TemplateDetailCategoryEnum;
+    /**
+     * The colours it shows, the main one first.
+     * @type {Array<string>}
+     * @memberof TemplateDetail
+     */
+    colors: Array<TemplateDetailColorsEnum>;
+    /**
+     * Its typeface and layout, such as `serif`, `striped rows` or `side column`.
+     * @type {Array<string>}
+     * @memberof TemplateDetail
+     */
+    tags: Array<string>;
+    /**
+     * A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.
+     * @type {string}
+     * @memberof TemplateDetail
+     */
+    previewUrl: string;
+    /**
+     * The same picture, 400 pixels wide. Public.
+     * @type {string}
+     * @memberof TemplateDetail
+     */
+    thumbnailUrl: string;
+    /**
      * 
      * @type {string}
      * @memberof TemplateDetail
@@ -42,9 +85,42 @@ export interface TemplateDetail {
      * @type {string}
      * @memberof TemplateDetail
      */
-    engine: string;
+    engine?: string;
+    /**
+     * 
+     * @type {TemplateConfig}
+     * @memberof TemplateDetail
+     */
+    config: TemplateConfig;
 }
 
+
+/**
+ * @export
+ */
+export const TemplateDetailCategoryEnum = {
+    Basic: 'basic',
+    Colorful: 'colorful'
+} as const;
+export type TemplateDetailCategoryEnum = typeof TemplateDetailCategoryEnum[keyof typeof TemplateDetailCategoryEnum];
+
+/**
+ * @export
+ */
+export const TemplateDetailColorsEnum = {
+    Black: 'black',
+    Grey: 'grey',
+    Brown: 'brown',
+    Blue: 'blue',
+    Teal: 'teal',
+    Green: 'green',
+    Red: 'red',
+    Orange: 'orange',
+    Purple: 'purple',
+    Yellow: 'yellow',
+    Pink: 'pink'
+} as const;
+export type TemplateDetailColorsEnum = typeof TemplateDetailColorsEnum[keyof typeof TemplateDetailColorsEnum];
 
 /**
  * @export
@@ -61,7 +137,13 @@ export type TemplateDetailDocumentTypeEnum = typeof TemplateDetailDocumentTypeEn
 export function instanceOfTemplateDetail(value: object): value is TemplateDetail {
     if (!('templateId' in value) || value['templateId'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('engine' in value) || value['engine'] === undefined) return false;
+    if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('category' in value) || value['category'] === undefined) return false;
+    if (!('colors' in value) || value['colors'] === undefined) return false;
+    if (!('tags' in value) || value['tags'] === undefined) return false;
+    if (!('previewUrl' in value) || value['previewUrl'] === undefined) return false;
+    if (!('thumbnailUrl' in value) || value['thumbnailUrl'] === undefined) return false;
+    if (!('config' in value) || value['config'] === undefined) return false;
     return true;
 }
 
@@ -77,8 +159,15 @@ export function TemplateDetailFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'templateId': json['template_id'],
         'name': json['name'],
+        'description': json['description'],
+        'category': json['category'],
+        'colors': json['colors'],
+        'tags': json['tags'],
+        'previewUrl': json['preview_url'],
+        'thumbnailUrl': json['thumbnail_url'],
         'documentType': json['document_type'] == null ? undefined : json['document_type'],
-        'engine': json['engine'],
+        'engine': json['engine'] == null ? undefined : json['engine'],
+        'config': TemplateConfigFromJSON(json['config']),
     };
 }
 
@@ -90,8 +179,15 @@ export function TemplateDetailToJSON(value?: TemplateDetail | null): any {
         
         'template_id': value['templateId'],
         'name': value['name'],
+        'description': value['description'],
+        'category': value['category'],
+        'colors': value['colors'],
+        'tags': value['tags'],
+        'preview_url': value['previewUrl'],
+        'thumbnail_url': value['thumbnailUrl'],
         'document_type': value['documentType'],
         'engine': value['engine'],
+        'config': TemplateConfigToJSON(value['config']),
     };
 }
 

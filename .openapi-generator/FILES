@@ -227,6 +227,7 @@ src/models/TemplateCreateRequest.ts
 src/models/TemplateDetail.ts
 src/models/TemplateDetailResponse.ts
 src/models/TemplatePatchRequest.ts
+src/models/TemplateStyle.ts
 src/models/TemplateSummary.ts
 src/models/TemplateVersionCreateRequest.ts
 src/models/TemplateVersionOut.ts

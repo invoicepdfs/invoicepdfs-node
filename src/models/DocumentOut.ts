@@ -105,6 +105,18 @@ export interface DocumentOut {
      */
     reason?: string | null;
     /**
+     * The design it prints with.
+     * @type {string}
+     * @memberof DocumentOut
+     */
+    templateId: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof DocumentOut
+     */
+    templateVersion?: number | null;
+    /**
      * 
      * @type {{ [key: string]: any; }}
      * @memberof DocumentOut
@@ -165,6 +177,7 @@ export function instanceOfDocumentOut(value: object): value is DocumentOut {
     if (!('currency' in value) || value['currency'] === undefined) return false;
     if (!('businessProfileId' in value) || value['businessProfileId'] === undefined) return false;
     if (!('customerId' in value) || value['customerId'] === undefined) return false;
+    if (!('templateId' in value) || value['templateId'] === undefined) return false;
     if (!('data' in value) || value['data'] === undefined) return false;
     if (!('totals' in value) || value['totals'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
@@ -194,6 +207,8 @@ export function DocumentOutFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'customerId': json['customer_id'],
         'sourceDocumentId': json['source_document_id'] == null ? undefined : json['source_document_id'],
         'reason': json['reason'] == null ? undefined : json['reason'],
+        'templateId': json['template_id'],
+        'templateVersion': json['template_version'] == null ? undefined : json['template_version'],
         'data': json['data'],
         'totals': InvoiceTotalsOutFromJSON(json['totals']),
         'createdAt': json['created_at'],
@@ -220,6 +235,8 @@ export function DocumentOutToJSON(value?: DocumentOut | null): any {
         'customer_id': value['customerId'],
         'source_document_id': value['sourceDocumentId'],
         'reason': value['reason'],
+        'template_id': value['templateId'],
+        'template_version': value['templateVersion'],
         'data': value['data'],
         'totals': InvoiceTotalsOutToJSON(value['totals']),
         'created_at': value['createdAt'],

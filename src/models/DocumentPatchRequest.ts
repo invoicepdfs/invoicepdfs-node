@@ -206,6 +206,12 @@ export interface DocumentPatchRequest {
      * @memberof DocumentPatchRequest
      */
     branding?: InvoiceBrandingInput | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentPatchRequest
+     */
+    templateId?: string | null;
 }
 
 
@@ -264,6 +270,7 @@ export function DocumentPatchRequestFromJSONTyped(json: any, ignoreDiscriminator
         'customFields': json['custom_fields'] == null ? undefined : ((json['custom_fields'] as Array<any>).map(InvoiceCustomFieldInputFromJSON)),
         'payment': json['payment'] == null ? undefined : InvoicePaymentInputFromJSON(json['payment']),
         'branding': json['branding'] == null ? undefined : InvoiceBrandingInputFromJSON(json['branding']),
+        'templateId': json['template_id'] == null ? undefined : json['template_id'],
     };
 }
 
@@ -295,6 +302,7 @@ export function DocumentPatchRequestToJSON(value?: DocumentPatchRequest | null):
         'custom_fields': value['customFields'] == null ? undefined : ((value['customFields'] as Array<any>).map(InvoiceCustomFieldInputToJSON)),
         'payment': InvoicePaymentInputToJSON(value['payment']),
         'branding': InvoiceBrandingInputToJSON(value['branding']),
+        'template_id': value['templateId'],
     };
 }
 

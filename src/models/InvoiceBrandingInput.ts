@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TemplateStyle } from './TemplateStyle';
+import {
+    TemplateStyleFromJSON,
+    TemplateStyleFromJSONTyped,
+    TemplateStyleToJSON,
+} from './TemplateStyle';
+
 /**
  * 
  * @export
@@ -62,11 +69,17 @@ export interface InvoiceBrandingInput {
      */
     hideInvoicepdfsBranding?: boolean;
     /**
-     * Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as `tpl_refined`, or on a delivery note, which prints no amounts.
+     * Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a delivery note, which prints no amounts.
      * @type {boolean}
      * @memberof InvoiceBrandingInput
      */
     showHeaderTotal?: boolean;
+    /**
+     * 
+     * @type {TemplateStyle}
+     * @memberof InvoiceBrandingInput
+     */
+    style?: TemplateStyle | null;
 }
 
 /**
@@ -94,6 +107,7 @@ export function InvoiceBrandingInputFromJSONTyped(json: any, ignoreDiscriminator
         'footerText': json['footer_text'] == null ? undefined : json['footer_text'],
         'hideInvoicepdfsBranding': json['hide_invoicepdfs_branding'] == null ? undefined : json['hide_invoicepdfs_branding'],
         'showHeaderTotal': json['show_header_total'] == null ? undefined : json['show_header_total'],
+        'style': json['style'] == null ? undefined : TemplateStyleFromJSON(json['style']),
     };
 }
 
@@ -111,6 +125,7 @@ export function InvoiceBrandingInputToJSON(value?: InvoiceBrandingInput | null):
         'footer_text': value['footerText'],
         'hide_invoicepdfs_branding': value['hideInvoicepdfsBranding'],
         'show_header_total': value['showHeaderTotal'],
+        'style': TemplateStyleToJSON(value['style']),
     };
 }
 

@@ -197,6 +197,7 @@ export * from './TemplateCreateRequest';
 export * from './TemplateDetail';
 export * from './TemplateDetailResponse';
 export * from './TemplatePatchRequest';
+export * from './TemplateStyle';
 export * from './TemplateSummary';
 export * from './TemplateVersionCreateRequest';
 export * from './TemplateVersionOut';

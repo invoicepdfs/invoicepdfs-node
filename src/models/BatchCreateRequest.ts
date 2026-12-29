@@ -45,7 +45,7 @@ export interface BatchCreateRequest {
      */
     items: Array<BatchItemInput>;
     /**
-     * The template every item renders with: a built-in id such as `tpl_modern` (the default) or one of your `ctpl_` templates. An unknown id refuses the whole batch.
+     * The template every item renders with: a built-in id such as `tpl_graphite` (the default) or one of your `ctpl_` templates. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.
      * @type {string}
      * @memberof BatchCreateRequest
      */
