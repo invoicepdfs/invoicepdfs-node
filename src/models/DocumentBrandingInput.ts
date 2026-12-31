@@ -55,6 +55,12 @@ export interface DocumentBrandingInput {
      * @type {string}
      * @memberof DocumentBrandingInput
      */
+    headerText?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof DocumentBrandingInput
+     */
     footerText?: string;
     /**
      * 
@@ -97,6 +103,7 @@ export function DocumentBrandingInputFromJSONTyped(json: any, ignoreDiscriminato
         'primaryColor': json['primary_color'] == null ? undefined : json['primary_color'],
         'accentColor': json['accent_color'] == null ? undefined : json['accent_color'],
         'fontFamily': json['font_family'] == null ? undefined : json['font_family'],
+        'headerText': json['header_text'] == null ? undefined : json['header_text'],
         'footerText': json['footer_text'] == null ? undefined : json['footer_text'],
         'hideInvoicepdfsBranding': json['hide_invoicepdfs_branding'] == null ? undefined : json['hide_invoicepdfs_branding'],
         'showHeaderTotal': json['show_header_total'] == null ? undefined : json['show_header_total'],
@@ -114,6 +121,7 @@ export function DocumentBrandingInputToJSON(value?: DocumentBrandingInput | null
         'primary_color': value['primaryColor'],
         'accent_color': value['accentColor'],
         'font_family': value['fontFamily'],
+        'header_text': value['headerText'],
         'footer_text': value['footerText'],
         'hide_invoicepdfs_branding': value['hideInvoicepdfsBranding'],
         'show_header_total': value['showHeaderTotal'],

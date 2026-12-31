@@ -117,7 +117,7 @@ export interface DocumentOut {
      */
     templateVersion?: number | null;
     /**
-     * 
+     * The document's content, in the shape `data` takes on the stateless endpoints such as `POST /documents/calculate` and `POST /documents/validate-compliance`, so it can be sent to them as is. Its state is on the document itself: `status`, `locale`, `source_document_id`.
      * @type {{ [key: string]: any; }}
      * @memberof DocumentOut
      */

@@ -37,6 +37,12 @@ import {
     DocumentLineItemInputFromJSONTyped,
     DocumentLineItemInputToJSON,
 } from './DocumentLineItemInput';
+import type { InvoiceNoteInput } from './InvoiceNoteInput';
+import {
+    InvoiceNoteInputFromJSON,
+    InvoiceNoteInputFromJSONTyped,
+    InvoiceNoteInputToJSON,
+} from './InvoiceNoteInput';
 import type { DocumentBrandingInput } from './DocumentBrandingInput';
 import {
     DocumentBrandingInputFromJSON,
@@ -49,6 +55,12 @@ import {
     DocumentPaymentInputFromJSONTyped,
     DocumentPaymentInputToJSON,
 } from './DocumentPaymentInput';
+import type { InvoiceTermInput } from './InvoiceTermInput';
+import {
+    InvoiceTermInputFromJSON,
+    InvoiceTermInputFromJSONTyped,
+    InvoiceTermInputToJSON,
+} from './InvoiceTermInput';
 import type { DocumentShippingInput } from './DocumentShippingInput';
 import {
     DocumentShippingInputFromJSON,
@@ -153,6 +165,18 @@ export interface DocumentInvoiceDataInput {
      */
     customFields?: Array<DocumentCustomFieldInput>;
     /**
+     * Printed under Notes.
+     * @type {Array<InvoiceNoteInput>}
+     * @memberof DocumentInvoiceDataInput
+     */
+    notes?: Array<InvoiceNoteInput>;
+    /**
+     * Printed under Terms.
+     * @type {Array<InvoiceTermInput>}
+     * @memberof DocumentInvoiceDataInput
+     */
+    terms?: Array<InvoiceTermInput>;
+    /**
      * 
      * @type {DocumentPaymentInput}
      * @memberof DocumentInvoiceDataInput
@@ -204,6 +228,8 @@ export function DocumentInvoiceDataInputFromJSONTyped(json: any, ignoreDiscrimin
         'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(DocumentDiscountInputFromJSON)),
         'shipping': json['shipping'] == null ? undefined : DocumentShippingInputFromJSON(json['shipping']),
         'customFields': json['custom_fields'] == null ? undefined : ((json['custom_fields'] as Array<any>).map(DocumentCustomFieldInputFromJSON)),
+        'notes': json['notes'] == null ? undefined : ((json['notes'] as Array<any>).map(InvoiceNoteInputFromJSON)),
+        'terms': json['terms'] == null ? undefined : ((json['terms'] as Array<any>).map(InvoiceTermInputFromJSON)),
         'payment': json['payment'] == null ? undefined : DocumentPaymentInputFromJSON(json['payment']),
         'branding': json['branding'] == null ? undefined : DocumentBrandingInputFromJSON(json['branding']),
     };
@@ -230,6 +256,8 @@ export function DocumentInvoiceDataInputToJSON(value?: DocumentInvoiceDataInput 
         'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(DocumentDiscountInputToJSON)),
         'shipping': DocumentShippingInputToJSON(value['shipping']),
         'custom_fields': value['customFields'] == null ? undefined : ((value['customFields'] as Array<any>).map(DocumentCustomFieldInputToJSON)),
+        'notes': value['notes'] == null ? undefined : ((value['notes'] as Array<any>).map(InvoiceNoteInputToJSON)),
+        'terms': value['terms'] == null ? undefined : ((value['terms'] as Array<any>).map(InvoiceTermInputToJSON)),
         'payment': DocumentPaymentInputToJSON(value['payment']),
         'branding': DocumentBrandingInputToJSON(value['branding']),
     };
