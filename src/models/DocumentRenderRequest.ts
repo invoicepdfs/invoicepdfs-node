@@ -45,6 +45,13 @@ export interface DocumentRenderRequest {
      */
     documentType?: DocumentRenderRequestDocumentTypeEnum;
     /**
+     * Accepted for compatibility and changes nothing: `1.0` is the only version.
+     * @type {string}
+     * @memberof DocumentRenderRequest
+     * @deprecated
+     */
+    schemaVersion?: DocumentRenderRequestSchemaVersionEnum;
+    /**
      * 
      * @type {DocumentInvoiceDataInput}
      * @memberof DocumentRenderRequest
@@ -80,6 +87,14 @@ export const DocumentRenderRequestDocumentTypeEnum = {
 } as const;
 export type DocumentRenderRequestDocumentTypeEnum = typeof DocumentRenderRequestDocumentTypeEnum[keyof typeof DocumentRenderRequestDocumentTypeEnum];
 
+/**
+ * @export
+ */
+export const DocumentRenderRequestSchemaVersionEnum = {
+    _10: '1.0'
+} as const;
+export type DocumentRenderRequestSchemaVersionEnum = typeof DocumentRenderRequestSchemaVersionEnum[keyof typeof DocumentRenderRequestSchemaVersionEnum];
+
 
 /**
  * Check if a given object implements the DocumentRenderRequest interface.
@@ -101,6 +116,7 @@ export function DocumentRenderRequestFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'documentType': json['document_type'] == null ? undefined : json['document_type'],
+        'schemaVersion': json['schema_version'] == null ? undefined : json['schema_version'],
         'data': DocumentInvoiceDataInputFromJSON(json['data']),
         'template': DocumentTemplateRefFromJSON(json['template']),
         'output': json['output'] == null ? undefined : DocumentOutputOptionsFromJSON(json['output']),
@@ -114,6 +130,7 @@ export function DocumentRenderRequestToJSON(value?: DocumentRenderRequest | null
     return {
         
         'document_type': value['documentType'],
+        'schema_version': value['schemaVersion'],
         'data': DocumentInvoiceDataInputToJSON(value['data']),
         'template': DocumentTemplateRefToJSON(value['template']),
         'output': DocumentOutputOptionsToJSON(value['output']),

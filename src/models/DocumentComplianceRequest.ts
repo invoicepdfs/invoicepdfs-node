@@ -33,6 +33,13 @@ export interface DocumentComplianceRequest {
      */
     documentType?: DocumentComplianceRequestDocumentTypeEnum;
     /**
+     * Accepted for compatibility and changes nothing: `1.0` is the only version.
+     * @type {string}
+     * @memberof DocumentComplianceRequest
+     * @deprecated
+     */
+    schemaVersion?: DocumentComplianceRequestSchemaVersionEnum;
+    /**
      * 
      * @type {DocumentInvoiceDataInput}
      * @memberof DocumentComplianceRequest
@@ -62,6 +69,14 @@ export const DocumentComplianceRequestDocumentTypeEnum = {
 } as const;
 export type DocumentComplianceRequestDocumentTypeEnum = typeof DocumentComplianceRequestDocumentTypeEnum[keyof typeof DocumentComplianceRequestDocumentTypeEnum];
 
+/**
+ * @export
+ */
+export const DocumentComplianceRequestSchemaVersionEnum = {
+    _10: '1.0'
+} as const;
+export type DocumentComplianceRequestSchemaVersionEnum = typeof DocumentComplianceRequestSchemaVersionEnum[keyof typeof DocumentComplianceRequestSchemaVersionEnum];
+
 
 /**
  * Check if a given object implements the DocumentComplianceRequest interface.
@@ -83,6 +98,7 @@ export function DocumentComplianceRequestFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'documentType': json['document_type'] == null ? undefined : json['document_type'],
+        'schemaVersion': json['schema_version'] == null ? undefined : json['schema_version'],
         'data': DocumentInvoiceDataInputFromJSON(json['data']),
         'profile': json['profile'],
     };
@@ -95,6 +111,7 @@ export function DocumentComplianceRequestToJSON(value?: DocumentComplianceReques
     return {
         
         'document_type': value['documentType'],
+        'schema_version': value['schemaVersion'],
         'data': DocumentInvoiceDataInputToJSON(value['data']),
         'profile': value['profile'],
     };

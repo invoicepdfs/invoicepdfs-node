@@ -33,6 +33,13 @@ export interface DocumentValidateRequest {
      */
     documentType?: DocumentValidateRequestDocumentTypeEnum;
     /**
+     * Accepted for compatibility and changes nothing: `1.0` is the only version.
+     * @type {string}
+     * @memberof DocumentValidateRequest
+     * @deprecated
+     */
+    schemaVersion?: DocumentValidateRequestSchemaVersionEnum;
+    /**
      * 
      * @type {DocumentInvoiceDataInput}
      * @memberof DocumentValidateRequest
@@ -56,6 +63,14 @@ export const DocumentValidateRequestDocumentTypeEnum = {
 } as const;
 export type DocumentValidateRequestDocumentTypeEnum = typeof DocumentValidateRequestDocumentTypeEnum[keyof typeof DocumentValidateRequestDocumentTypeEnum];
 
+/**
+ * @export
+ */
+export const DocumentValidateRequestSchemaVersionEnum = {
+    _10: '1.0'
+} as const;
+export type DocumentValidateRequestSchemaVersionEnum = typeof DocumentValidateRequestSchemaVersionEnum[keyof typeof DocumentValidateRequestSchemaVersionEnum];
+
 
 /**
  * Check if a given object implements the DocumentValidateRequest interface.
@@ -76,6 +91,7 @@ export function DocumentValidateRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'documentType': json['document_type'] == null ? undefined : json['document_type'],
+        'schemaVersion': json['schema_version'] == null ? undefined : json['schema_version'],
         'data': DocumentInvoiceDataInputFromJSON(json['data']),
     };
 }
@@ -87,6 +103,7 @@ export function DocumentValidateRequestToJSON(value?: DocumentValidateRequest | 
     return {
         
         'document_type': value['documentType'],
+        'schema_version': value['schemaVersion'],
         'data': DocumentInvoiceDataInputToJSON(value['data']),
     };
 }

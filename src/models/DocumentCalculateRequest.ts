@@ -33,6 +33,13 @@ export interface DocumentCalculateRequest {
      */
     documentType?: DocumentCalculateRequestDocumentTypeEnum;
     /**
+     * Accepted for compatibility and changes nothing: `1.0` is the only version.
+     * @type {string}
+     * @memberof DocumentCalculateRequest
+     * @deprecated
+     */
+    schemaVersion?: DocumentCalculateRequestSchemaVersionEnum;
+    /**
      * 
      * @type {DocumentInvoiceDataInput}
      * @memberof DocumentCalculateRequest
@@ -56,6 +63,14 @@ export const DocumentCalculateRequestDocumentTypeEnum = {
 } as const;
 export type DocumentCalculateRequestDocumentTypeEnum = typeof DocumentCalculateRequestDocumentTypeEnum[keyof typeof DocumentCalculateRequestDocumentTypeEnum];
 
+/**
+ * @export
+ */
+export const DocumentCalculateRequestSchemaVersionEnum = {
+    _10: '1.0'
+} as const;
+export type DocumentCalculateRequestSchemaVersionEnum = typeof DocumentCalculateRequestSchemaVersionEnum[keyof typeof DocumentCalculateRequestSchemaVersionEnum];
+
 
 /**
  * Check if a given object implements the DocumentCalculateRequest interface.
@@ -76,6 +91,7 @@ export function DocumentCalculateRequestFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'documentType': json['document_type'] == null ? undefined : json['document_type'],
+        'schemaVersion': json['schema_version'] == null ? undefined : json['schema_version'],
         'data': DocumentInvoiceDataInputFromJSON(json['data']),
     };
 }
@@ -87,6 +103,7 @@ export function DocumentCalculateRequestToJSON(value?: DocumentCalculateRequest 
     return {
         
         'document_type': value['documentType'],
+        'schema_version': value['schemaVersion'],
         'data': DocumentInvoiceDataInputToJSON(value['data']),
     };
 }
